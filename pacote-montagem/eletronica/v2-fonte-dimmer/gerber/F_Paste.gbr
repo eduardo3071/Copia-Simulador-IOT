@@ -1,13 +1,13 @@
 G04 Simulador-IOT | Luz do pregoscopio v2 (fonte + dimmer) | revisão 3*
 %TF.GenerationSoftware,tscircuit,circuit-json-to-gerber,0.0.112*%
-%TF.CreationDate,2026-11-23T15:06:35.725Z*%
+%TF.CreationDate,2026-12-01T16:56:51.133Z*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Top*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 %MOMM*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by tscircuit (builder) date 2026-11-23T15:06:35.725Z*
+G04 Created by tscircuit (builder) date 2026-12-01T16:56:51.133Z*
 G01*
 %LPD*%
 G75*
@@ -58,7 +58,7 @@ G04 APERTURE MACROS START*
 1,1,$1,$2,$3*%
 G04 APERTURE MACROS END*
 G04 aperture START LIST*
-%ADD10C,0.150000*%
+%ADD10C,0.400000*%
 %ADD11R,1.500000X1.500000*%
 %ADD12C,0.045000*%
 %ADD13C,1.500000*%
@@ -67,7 +67,6 @@ G04 aperture START LIST*
 %ADD16C,0.100000*%
 %ADD17C,1.900000*%
 %ADD18C,0.099000*%
-%ADD19C,0.600000*%
 %TD*%
 G04 aperture END LIST*
 M02*

@@ -1,8 +1,8 @@
 M48
 ; Simulador-IOT | Luz do pregoscopio v2 (fonte + dimmer) | revisão 3
-; DRILL file {tscircuit} date 2026-11-23T15:06:35.737Z
+; DRILL file {tscircuit} date 2026-12-01T16:56:51.157Z
 ; FORMAT={-:-/ absolute / metric / decimal}
-; #@! TF.CreationDate,2026-11-23T15:06:35.737Z
+; #@! TF.CreationDate,2026-12-01T16:56:51.157Z
 ; #@! TF.GenerationSoftware,tscircuit
 ; #@! TF.FileFunction,Plated,1,2,PTH
 FMAT,2
@@ -11,8 +11,6 @@ METRIC
 T10C1.000000
 ; #@! TA.AperFunction,Plated,PTH,ComponentDrill
 T11C0.700000
-; #@! TA.AperFunction,Plated,PTH,ViaDrill
-T12C0.300000
 %
 G90
 G05
@@ -36,6 +34,4 @@ X-13.2700Y-3.8200
 X-3.1100Y-3.8200
 X7.6200Y3.8200
 X-2.5400Y3.8200
-T12
-X-4.3350Y-3.9400
 M30

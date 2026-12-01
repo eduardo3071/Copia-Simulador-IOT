@@ -1,8 +1,8 @@
 M48
 ; Simulador-IOT | Luz do pregoscopio v2 (fonte + dimmer) | revisão 3
-; DRILL file {tscircuit} date 2026-11-23T15:06:35.737Z
+; DRILL file {tscircuit} date 2026-12-01T16:56:51.158Z
 ; FORMAT={-:-/ absolute / metric / decimal}
-; #@! TF.CreationDate,2026-11-23T15:06:35.737Z
+; #@! TF.CreationDate,2026-12-01T16:56:51.158Z
 ; #@! TF.GenerationSoftware,tscircuit
 ; #@! TF.FileFunction,NonPlated,1,2,NPTH
 FMAT,2

@@ -8,6 +8,7 @@ import { Circuit } from "@tscircuit/core";
 import type { AnyCircuitElement } from "circuit-json";
 import { convertCircuitJsonToSchematicSvg } from "circuit-to-svg";
 import { fabricationFiles } from "../packages/adapter-eda/src/index.ts";
+import { rerouteBoard } from "./rotear-placa.ts";
 import { R1_OHMS, RHEOSTAT_OHMS, v1Light, v2Light } from "../packages/adapter-cad/src/suporte-calc.ts";
 
 const out = new URL("../pacote-montagem/eletronica/", import.meta.url);
@@ -39,7 +40,9 @@ async function render(name: string, title: string, children: Node[], board: { wi
   const circuit = new Circuit();
   circuit.add(h("board", { width: board.width, height: board.height, ...(AUTOPACK ? { pcbPack: true } : {}) }, ...children));
   await circuit.renderUntilSettled();
-  const json = circuit.getCircuitJson() as AnyCircuitElement[];
+  let json = circuit.getCircuitJson() as AnyCircuitElement[];
+  // board B (v2) is redrawn with wide traces and gaps and no vias: a fab answered that it cannot make gaps under 0.30 mm
+  if (name === "v2-fonte-dimmer") json = rerouteBoard(json, { width: 0.4, clearance: 0.35, edge: 1 });
   // the autorouter's default via (0.2 mm hole, 0.3 mm pad) leaves a 0.05 mm ring, below what prototype fabs accept: 0.3 mm hole with a 0.6 mm pad
   for (const e of json) {
     if (e.type === "pcb_via") Object.assign(e, { hole_diameter: 0.3, outer_diameter: 0.6 });
