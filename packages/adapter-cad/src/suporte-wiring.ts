@@ -126,9 +126,10 @@ export function terminals(version: SuporteVersion): Record<string, Terminal> {
     out["J1:+"] = { at: [xIn - 19, p.jackY + 3.2, 17], exit: [-1, 0, 0], free: 3 };
     out["J1:-"] = { at: [xIn - 19, p.jackY - 3.2, 17], exit: [-1, 0, 0], free: 3 };
     const kx = p.knobX;
-    out["RV1:GND"] = { at: [kx - 5, wallIn + 14, 12], exit: [0, 1, 0], free: 3 };
-    out["RV1:SIG"] = { at: [kx, wallIn + 14, 12], exit: [0, 1, 0], free: 3 };
-    out["RV1:VCC"] = { at: [kx + 5, wallIn + 14, 12], exit: [0, 1, 0], free: 3 };
+    // the lugs of the 24 mm potentiometer stand out behind its body (11 mm deep), 9 mm under the axis (z = 20)
+    out["RV1:GND"] = { at: [kx - 5, wallIn + 16.4, 11], exit: [0, 1, 0], free: 3 };
+    out["RV1:SIG"] = { at: [kx, wallIn + 16.4, 11], exit: [0, 1, 0], free: 3 };
+    out["RV1:VCC"] = { at: [kx + 5, wallIn + 16.4, 11], exit: [0, 1, 0], free: 3 };
   }
   return out;
 }
@@ -159,7 +160,7 @@ export function obstacles(version: SuporteVersion): Obstacle[] {
   if (version === "v1" && layout.cradle) out.push(box("BT1", [0, p.batteryY, 13], [49.6, 28.4, 26]));
   if (version === "v2") {
     out.push(box("J1", [layout.box.xMax - p.wall - 7, p.jackY, 17.5], [14, 11, 11]));
-    out.push(box("RV1", [p.knobX, wallIn + 4.5, 20], [17, 9, 17]));
+    out.push(box("RV1", [p.knobX, wallIn + 5.5, 20], [25, 11.4, 25]));
   }
   return out;
 }

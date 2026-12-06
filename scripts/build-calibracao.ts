@@ -35,7 +35,7 @@ export const PLATE_SERIES: Series[] = [
   { name: "led", kind: "round", sizes: [5.8, 6.0, 6.2, 6.4, 6.6], uses: "flange do LED de 5 mm (sede do porta-LED)" },
   { name: "parafuso-m3", kind: "round", sizes: [2.4, 2.6, 2.8], uses: "parafuso M3 autoatarraxante (furo-piloto)" },
   { name: "conector-dc", kind: "round", sizes: [7.6, 7.8, 8.0, 8.2], uses: "rosca do conector DC-022B de painel (furo de 7,8 mm segundo anúncios de venda)" },
-  { name: "eixo-reostato", kind: "round", sizes: [7.0, 7.3, 7.5, 7.8], uses: "rosca M7 do reostato WH148 (v2)" },
+  { name: "eixo-reostato", kind: "round", sizes: [9.6, 9.9, 10.2, 10.5, 10.8], uses: "rosca da bucha do reostato 24N1 (v2), cerca de 3/8 pol (9,5 mm)" },
 ];
 
 export const BATTERY_SERIES: Series = { name: "bateria", kind: "rect", sizes: [[48.6, 26.6], [49.1, 27.1], [49.6, 27.6], [50.1, 28.1]], uses: "bateria 9 V (48,5 x 26,5 mm) no berço da tampa" };

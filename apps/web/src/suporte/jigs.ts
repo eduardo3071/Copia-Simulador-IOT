@@ -9,7 +9,7 @@ export const JIGS: { id: string; file: string; title: string; series: Series[] }
     { name: "Flange do LED", id: "D1", sizes: ["5,8", "6,0", "6,2", "6,4", "6,6"], param: "ledFlange = valor escolhido − 0,4" },
     { name: "Furo-piloto M3", id: "H1", sizes: ["2,4", "2,6", "2,8"], param: "pilotHole (entra apertado e rosqueia)" },
     { name: "Conector DC-022B", id: "J1", sizes: ["7,6", "7,8", "8,0", "8,2"], param: "jackDiameter" },
-    { name: "Rosca M7 do reostato", id: "RV1", sizes: ["7,0", "7,3", "7,5", "7,8"], param: "knobDiameter" },
+    { name: "Rosca do reostato 24N1", id: "RV1", sizes: ["9,6", "9,9", "10,2", "10,5", "10,8"], param: "knobDiameter" },
   ] },
   { id: "G3", file: "calibracao-bateria.stl", title: "Gabarito da bateria", series: [
     { name: "Bateria 9 V", id: "BT1", sizes: ["48,6×26,6", "49,1×27,1", "49,6×27,6", "50,1×28,1"], param: "batteryFit = valor escolhido − medida da bateria" },
@@ -27,7 +27,7 @@ export const JIG_TEXT: Record<string, { zh: string; en: string }> = {
   "Flange do LED": { zh: "LED 法兰", en: "LED flange" },
   "Furo-piloto M3": { zh: "M3 底孔", en: "M3 pilot hole" },
   "Conector DC-022B": { zh: "插座 DC-022B", en: "Jack DC-022B" },
-  "Rosca M7 do reostato": { zh: "电位器 M7 螺纹", en: "Rheostat M7 thread" },
+  "Rosca do reostato 24N1": { zh: "24N1 电位器螺纹", en: "Rheostat 24N1 thread" },
   "Bateria 9 V": { zh: "9 V 电池", en: "9 V battery" },
   "tubeDiameter = valor escolhido − 0,2": { zh: "tubeDiameter = 选定值 − 0.2", en: "tubeDiameter = chosen value − 0.2" },
   "slideWidth = valor escolhido − 0,6": { zh: "slideWidth = 选定值 − 0.6", en: "slideWidth = chosen value − 0.6" },

@@ -537,7 +537,7 @@ function AssemblyClassic({ options, registry }: { options: SceneOptions; registr
           <PartGroup {...base} id="J1" layer="eletronica" position={[layout.box.xMax + e * 0.3, layout.params.jackY, 20]} rotation={[0, 0, Math.PI / 2]} label={[0, -2, 4]}>
             <PowerJack />
           </PartGroup>
-          <PartGroup {...base} id="RV1" layer="eletronica" position={[layout.params.knobX, layout.box.yMin - e * 0.3, 20]} label={[0, -8, 0]}>
+          <PartGroup {...base} id="RV1" layer="eletronica" position={[layout.params.knobX, layout.box.yMin - e * 0.3, 20]} label={[0, -14, 0]}>
             <Pot />
           </PartGroup>
           <PartGroup {...base} id="PS1" layer="eletronica" position={[0, 0, 0]} label={[90 + e * 0.3, 0, 28]}>

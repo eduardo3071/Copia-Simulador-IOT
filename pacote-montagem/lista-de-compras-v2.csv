@@ -9,7 +9,7 @@
 "PS1";"Fonte 12 V 1 A";"Plugue P4 5,5 × 2,1 mm, centro positivo";"1";"fonte 12V 500mA plugue P4 5,5x2,1 centro positivo";"suposição, a confirmar";""
 "J1";"Conector P4 de painel DC-022B";"5,5 × 2,1 mm, furo de painel de 7,8 mm";"1";"conector P4 fêmea de painel DC-022B 5,5x2,1 com porca";"anúncio de venda, ainda não conferido";""
 "U1";"LM317T regulador ajustável";"TO-220, referência de 1,2 a 1,3 V (típico 1,25 V), carga mínima típica de 3,5 mA e garantida até 5 mA (ST) ou 10 mA (TI)";"1";"LM317T TO-220";"calculado";""
-"RV1";"Reostato linear 220 Ω (WH148 B221)";"Eixo de 6 mm, rosca M7, com botão";"1";"potenciômetro 220R linear WH148 B221 eixo 6mm com knob";"anúncio de venda, ainda não conferido";""
+"RV1";"Reostato linear 220 Ω, 24 mm (24N1 B220R)";"Corpo de 24 mm, eixo metálico de 6 mm (conferir se é estriado ou liso), rosca da bucha de cerca de 3/8 pol (9,5 mm), com botão";"1";"potenciômetro 24mm linear B220R 24N1 eixo metálico 6mm, com knob";"anúncio de venda, ainda não conferido";""
 "PCB1";"Placa do driver (40 × 25 mm na v1, 70 × 25 mm na v2)";"4 furos M3 a 3,5 mm das bordas; Gerbers incluídos ou placa perfurada";"1";"placa perfurada 4x6cm (v1) ou 7x3cm (v2), ou fabrique com os Gerbers";"calculado";""
 "H1";"Parafuso M3 × 10 autoatarraxante";"Cabeça panela";"4";"parafuso M3 autoatarraxante 10mm cabeça panela";"calculado";""
 "H2";"Parafuso M3 × 16 autoatarraxante";"Cabeça panela";"2";"parafuso M3 autoatarraxante 16mm cabeça panela";"calculado";""

@@ -307,30 +307,30 @@ export function PowerJack() {
 }
 
 /**
- * WH148 panel potentiometer with its knob. Frame as the switch: origin on the outer face of the wall, +y into the box.
- * The three lugs end at y = 16.4, 8 mm below the axis.
+ * 24N1 panel potentiometer (24 mm body, 6 mm shaft, bushing of about 3/8 in) with its 23 mm knob. Frame as the switch: origin on the outer face
+ * of the wall, +y into the box, axis at z = 0. The body is 11 mm deep and the three lugs stand out behind it, 9 mm under the axis.
  */
 export function Pot() {
-  const ridges = Array.from({ length: 14 }, (_, i) => (i / 14) * Math.PI * 2);
+  const ridges = Array.from({ length: 18 }, (_, i) => (i / 18) * Math.PI * 2);
   return (
     <group>
-      {/* knob, outside */}
-      <group position={[0, -7, 0]}>
-        <Cyl r={7.4} len={9} axis="y" color="#2a303b" seg={40} />
-        <Cyl r={6.2} len={0.2} axis="y" pos={[0, -4.55, 0]} color="#3a4252" seg={40} />
+      {/* knob, outside: 23 mm wide, 17 mm tall */}
+      <group position={[0, -10.5, 0]}>
+        <Cyl r={11.5} len={17} axis="y" color="#2a303b" seg={48} />
+        <Cyl r={9.6} len={0.2} axis="y" pos={[0, -8.6, 0]} color="#3a4252" seg={48} />
         {ridges.map((a, i) => (
-          <Box key={i} size={[1.4, 8, 1]} pos={[Math.cos(a) * 7.4, 0, Math.sin(a) * 7.4]} rot={[0, -a, 0]} color="#2a303b" />
+          <Box key={i} size={[1.4, 15, 1]} pos={[Math.cos(a) * 11.5, 0, Math.sin(a) * 11.5]} rot={[0, -a, 0]} color="#2a303b" />
         ))}
-        <Box size={[1.2, 0.2, 5]} pos={[0, -4.6, 4.5]} color="#f4f1e6" />
+        <Box size={[1.2, 0.2, 7]} pos={[0, -8.7, 6.5]} color="#f4f1e6" />
       </group>
       {/* nut and bushing in the wall */}
-      <Cyl r={5} len={1.6} axis="y" pos={[0, -0.8, 0]} color="#c9ced6" seg={6} extra={{ metal: 0.5, rough: 0.35 }} />
-      <Cyl r={3.5} len={5} axis="y" pos={[0, 1.2, 0]} color="#d5dae0" extra={{ metal: 0.5, rough: 0.35 }} />
+      <Cyl r={7} len={1.8} axis="y" pos={[0, -0.9, 0]} color="#c9ced6" seg={6} extra={{ metal: 0.5, rough: 0.35 }} />
+      <Cyl r={4.76} len={5} axis="y" pos={[0, 1.2, 0]} color="#d5dae0" extra={{ metal: 0.5, rough: 0.35 }} />
       {/* body inside, with its terminal lugs */}
-      <Cyl r={8} len={9} axis="y" pos={[0, 6.9, 0]} color="#7b838f" seg={40} extra={{ metal: 0.3, rough: 0.5 }} />
-      <Cyl r={7.3} len={0.4} axis="y" pos={[0, 11.5, 0]} color="#3a404c" seg={40} />
+      <Cyl r={12} len={11} axis="y" pos={[0, 7.9, 0]} color="#7b838f" seg={48} extra={{ metal: 0.3, rough: 0.5 }} />
+      <Cyl r={11} len={0.4} axis="y" pos={[0, 13.6, 0]} color="#3a404c" seg={48} />
       {[-5, 0, 5].map((x) => (
-        <Box key={x} size={[2, 5.4, 0.7]} pos={[x, 13.7, -8]} color="#e1c27a" extra={{ metal: 0.6, rough: 0.3 }} />
+        <Box key={x} size={[2, 5.4, 0.7]} pos={[x, 16.3, -9]} color="#e1c27a" extra={{ metal: 0.6, rough: 0.3 }} />
       ))}
     </group>
   );

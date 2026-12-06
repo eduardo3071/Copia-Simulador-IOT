@@ -41,7 +41,7 @@ export const ZH_NAMES: Record<string, string> = {
   M1: "支架：灯箱、立柱和横臂", M2: "镜筒抱箍", M3: "底盖", M4: "扩散片",
   P1: "头部：平板和螺纹杆", P2: "外镜筒", P3: "内镜筒（伸缩）", P4: "左夹爪", P5: "右夹爪", P6: "右旋钮", P10: "左旋钮（P6 的镜像）", P9: "物镜 40x / 0.65",
   L1: "显微镜载玻片", D1: "白光 LED 5 mm（漫射型）", R1: "电阻 R1（设定电流）", C1: "陶瓷电容 100 nF", D2: "二极管 1N5819（防反接）", SW1: "摇臂开关 KCD1-101",
-  BT1: "9 V 电池（6F22）及电池扣", PS1: "12 V 1 A 电源适配器", J1: "面板 DC 插座 DC-022B", U1: "LM317T 可调稳压器", RV1: "220 Ω 线性电位器（WH148 B221）", PCB1: "驱动板",
+  BT1: "9 V 电池（6F22）及电池扣", PS1: "12 V 1 A 电源适配器", J1: "面板 DC 插座 DC-022B", U1: "LM317T 可调稳压器", RV1: "220 Ω 线性电位器（24 mm，24N1）", PCB1: "驱动板",
   H1: "M3 × 10 自攻螺钉", H2: "M3 × 16 自攻螺钉", H3: "M3 × 8 自攻螺钉",
   W1: "柔性导线 24 AWG", W2: "热缩管 ⌀2~3 mm", W3: "热熔胶和双面胶",
   G1: "镜筒校准件", G2: "零件校准件", G3: "电池校准件",
@@ -52,7 +52,7 @@ export const EN_NAMES: Record<string, string> = {
   M1: "Support: light box, column and arm", M2: "Tube clamp", M3: "Bottom lid", M4: "Diffuser",
   P1: "Head: plate and threaded rod", P2: "Outer tube", P3: "Inner tube (telescopic)", P4: "Left jaw", P5: "Right jaw", P6: "Right knob", P10: "Left knob (mirror of P6)", P9: "Objective 40x / 0.65",
   L1: "Microscope slide", D1: "White 5 mm LED (diffused)", R1: "Resistor R1 (sets the current)", C1: "Ceramic capacitor 100 nF", D2: "Diode 1N5819 (reverse polarity)", SW1: "Rocker switch KCD1-101",
-  BT1: "9 V battery (6F22) with snap clip", PS1: "12 V 1 A power adapter", J1: "Panel DC jack DC-022B", U1: "LM317T adjustable regulator", RV1: "220 Ω linear rheostat (WH148 B221)", PCB1: "Driver board",
+  BT1: "9 V battery (6F22) with snap clip", PS1: "12 V 1 A power adapter", J1: "Panel DC jack DC-022B", U1: "LM317T adjustable regulator", RV1: "220 Ω linear rheostat (24 mm, 24N1)", PCB1: "Driver board",
   H1: "M3 × 10 self-tapping screw", H2: "M3 × 16 self-tapping screw", H3: "M3 × 8 self-tapping screw",
   W1: "Flexible wire 24 AWG", W2: "Heat-shrink tube ⌀2-3 mm", W3: "Hot glue and double-sided tape",
   G1: "Tube calibration jig", G2: "Parts calibration jig", G3: "Battery calibration jig",
@@ -69,7 +69,7 @@ export const STANDARD_SIZE: Record<string, Bilingual> = {
   BT1: bi("6F22: 48,5 × 26,5 × 17,5 mm", "6F22：48.5 × 26.5 × 17.5 mm", "6F22: 48.5 × 26.5 × 17.5 mm"),
   PS1: bi("12 V 1 A (a mesma da 1000x; a 400x usa só 18 mA); plugue P4 5,5 × 2,1 mm, centro positivo", "12 V 1 A（与 1000x 相同；400x 只用 18 mA）；P4 插头 5.5 × 2.1 mm，中心为正极", "12 V 1 A (same as the 1000x; the 400x draws only 18 mA); P4 plug 5.5 × 2.1 mm, centre positive"),
   J1: bi("DC-022B: furo de painel ⌀ 7,8 mm; plugue 5,5 × 2,1 mm", "DC-022B：面板孔 ⌀7.8 mm；插头 5.5 × 2.1 mm", "DC-022B: panel hole ⌀ 7.8 mm; plug 5.5 × 2.1 mm"),
-  RV1: bi("WH148: eixo ⌀ 6 mm; rosca M7; furo ⌀ 7,5 mm", "WH148：轴 ⌀6 mm；M7 螺纹；开孔 ⌀7.5 mm", "WH148: shaft ⌀ 6 mm; M7 thread; hole ⌀ 7.5 mm"),
+  RV1: bi("24N1: corpo ⌀ 24 mm; eixo ⌀ 6 mm; rosca cerca de 3/8 pol (9,5 mm); furo ⌀ 10,2 mm", "24N1：本体 ⌀24 mm；轴 ⌀6 mm；螺纹约 3/8 英寸（9.5 mm）；开孔 ⌀10.2 mm", "24N1: body ⌀ 24 mm; shaft ⌀ 6 mm; thread about 3/8 in (9.5 mm); hole ⌀ 10.2 mm"),
   PCB1: bi("1,6 mm de espessura; furos M3 a 3,5 mm das bordas", "板厚 1.6 mm；M3 安装孔距边缘 3.5 mm", "1.6 mm thick; M3 holes 3.5 mm from the edges"),
   L1: bi("76 × 26 × 1 mm (padrão de microscopia)", "76 × 26 × 1 mm（显微镜标准）", "76 × 26 × 1 mm (microscopy standard)"),
   H1: bi("M3 × 10; cabeça panela ⌀ ≈ 5,6 mm", "M3 × 10；圆头 ⌀约 5.6 mm", "M3 × 10; pan head ⌀ ≈ 5.6 mm"),
@@ -151,7 +151,7 @@ export function masterPlan(version: SuporteVersion): PlacedPart[] {
     const d2 = mid("D2.pin1", "D2.pin2");
     parts.push(
       put("J1", box.xMax - p.wall / 2, p.jackY, swZ, [p.wall + 10, p.jackDiameter, p.jackDiameter], bi("furo da parede direita, porca por fora", "右壁开孔，螺母在外侧", "right-wall hole, nut outside")),
-      put("RV1", p.knobX, box.yMin + p.wall / 2, swZ, [14, 8, 14], bi("furo da parede frontal, porca por fora", "前壁开孔，螺母在外侧", "front-wall hole, nut outside")),
+      put("RV1", p.knobX, box.yMin + p.wall / 2, swZ, [24, 14, 24], bi("furo da parede frontal, porca por fora", "前壁开孔，螺母在外侧", "front-wall hole, nut outside")),
       put("D2", d2[0], d2[1], top + 1.6, [5.2, 2.7, 2.7], bi("soldado na PCB1, faixa para o lado do pad pin2", "焊在 PCB1 上，色环端朝向 pin2 焊盘", "soldered to PCB1, band toward the pin2 pad"), true),
       put("PS1", box.xMax + 40, 0, swZ, [38, 26, 24], bi("fora da caixa, cabo ao conector J1", "位于盒外，电缆接插座 J1", "outside the box, cable to the jack J1")),
     );
@@ -226,9 +226,9 @@ function previousOrder(version: SuporteVersion): ManualStep[] {
       {
         title: bi("Instalar o reostato (RV1)", "安装电位器 (RV1)", "Install the rheostat (RV1)"),
         text: bi(
-          "Passe o eixo do reostato de 220 Ω pelo furo de ⌀ 7,5 mm da parede frontal, por dentro. Aperte a porca por fora e encaixe o botão.",
-          "将 220 Ω 电位器轴从盒内穿过前壁 ⌀7.5 mm 孔，在外侧拧紧螺母并装上旋钮。",
-          "Pass the shaft of the 220 Ω rheostat through the ⌀ 7.5 mm hole of the front wall from inside. Tighten the nut outside and fit the knob.",
+          "Passe o eixo do reostato de 220 Ω pelo furo de ⌀ 10,2 mm da parede frontal, por dentro. Aperte a porca por fora e encaixe o botão.",
+          "将 220 Ω 电位器轴从盒内穿过前壁 ⌀10.2 mm 孔，在外侧拧紧螺母并装上旋钮。",
+          "Pass the shaft of the 220 Ω rheostat through the ⌀ 10.2 mm hole of the front wall from inside. Tighten the nut outside and fit the knob.",
         ),
         adds: ["RV1"], lidDrop: 0, view: "iso",
       },
@@ -511,8 +511,8 @@ export function manualSteps(version: SuporteVersion): ManualStep[] {
         old: "Instalar o reostato", phase: PHASES.suporte,
         title: ["Instalar o reostato (RV1)", "Install the rheostat (RV1)"],
         text: [
-          "• Passe o eixo do reostato de 220 Ω pelo furo de ⌀ 7,5 mm da parede frontal, por dentro, com os três terminais voltados para a cavidade.\n• Aperte a porca por fora com os dedos e encaixe o botão no eixo de 6 mm.\n• Gire o botão em todo o curso: ele não pode raspar na parede.",
-          "• Pass the shaft of the 220 Ω rheostat through the ⌀ 7.5 mm hole of the front wall from inside, with the three terminals facing the cavity.\n• Tighten the nut by hand outside and fit the knob on the 6 mm shaft.\n• Turn the knob through its full travel: it must not rub on the wall.",
+          "• O reostato de 220 Ω tem corpo de ⌀ 24 mm e 11 mm de profundidade: ele fica dentro da caixa, no lado direito da frente, sem tocar o canto.\n• Passe o eixo pelo furo de ⌀ 10,2 mm da parede frontal, por dentro, com os três terminais voltados para a cavidade.\n• Aperte a porca por fora com os dedos e encaixe o botão no eixo de 6 mm.\n• Gire o botão em todo o curso: ele não pode raspar na parede.",
+          "• The 220 Ω rheostat has a body of ⌀ 24 mm and 11 mm deep: it sits inside the box, on the right side of the front, without touching the corner.\n• Pass the shaft through the ⌀ 10.2 mm hole of the front wall from inside, with the three terminals facing the cavity.\n• Tighten the nut by hand outside and fit the knob on the 6 mm shaft.\n• Turn the knob through its full travel: it must not rub on the wall.",
         ],
         adds: ["RV1"], lidDrop: 60, view: "iso", minutes: 5,
       },

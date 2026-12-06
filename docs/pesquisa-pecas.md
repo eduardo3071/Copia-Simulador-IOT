@@ -40,7 +40,7 @@ Opções para chegar perto de 160 mm (decisão do projeto, ainda não aplicada):
 | 1N5819 | 0,4 V usado com folga. A queda a 20 mA depende da curva do datasheet (≈ 0,45 V máximo a 1 A). **Valor a 20 mA não confirmado** | [ST](https://manualmachine.com/st/1n5817/8333147-user-manual) |
 | Pilha 9 V alcalina | impedância de 3 a 4 Ω a 1 kHz (Duracell, Ansmann) | [Duracell](https://www.ee.columbia.edu/sites/default/files/content/docs/Duracell%209V%20battery.pdf) |
 | Capacidade a 25 mA | **não confirmado**: os datasheets achados medem a 620 Ω (≈ 9 mA) | idem |
-| Reostato WH148 | eixo 6 mm, rosca M7 | [Sigmanortec](https://sigmanortec.ro/en/rotary-potentiometer-wh148-15-mm-5k). Tolerância de ±20 % é a usual, **não confirmada** para o seu |
+| Reostato 24N1 de 24 mm (o WH148 mini não existe em 220 Ω) | eixo 6 mm, rosca da bucha cerca de 3/8 pol, **não confirmados** | [Sigmanortec](https://sigmanortec.ro/en/rotary-potentiometer-wh148-15-mm-5k). Tolerância de ±20 % é a usual, **não confirmada** para o seu |
 | Conector DC-022B | 5,5 × 2,1 mm; furo de painel 7,8 mm na maioria dos anúncios (um diz 13 mm) | [Sigmanortec](https://sigmanortec.ro/en/panel-female-jack-55x21mm-dc-022b), [Temperosystems](https://temperosystems.com.au/?p=16801) |
 | Interruptor KCD1-101 | recorte 21,2 × 15,0 mm | [LCSC](https://www.lcsc.com/blog/kcd1-switches-rocker-switches-guide/) |
 | Lâmina | 76 × 26 mm, 1 mm (ISO 8037/1; Marienfeld ±0,05 mm) | [Epredia](https://www.labfriend.com.au/epredia-superfrost-ot-microscope-slides-76x26mm-10mm-cut-edges-white-pack-of-50) |

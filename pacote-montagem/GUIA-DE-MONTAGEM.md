@@ -81,7 +81,7 @@ A lista completa de compras, com o que digitar na loja e a confiança em cada n�
 | PS1 | 1 | Fonte 12 V, 1 A (a mesma da 1000x), plugue P4 5,5 × 2,1 mm com centro positivo |
 | J1 | 1 | Conector P4 fêmea de painel DC-022B (furo de 7,8 mm) |
 | D2 | 1 | Diodo 1N5819 (Schottky 1 A) |
-| RV1 | 1 | Reostato linear 220 Ω com eixo de 6 mm (WH148 B221) e botão |
+| RV1 | 1 | Reostato linear 220 Ω de 24 mm (24N1 B220R), eixo de 6 mm, e botão. O WH148 mini não existe em 220 Ω |
 
 ## 5. Eletrônica
 As duas versões usam o LM317 como **fonte de corrente**: o LM317 mantém 1,25 V sobre R1, então a corrente do LED é 1,25 V ÷ R1, não importa a tensão de entrada (acima do mínimo).
@@ -102,7 +102,7 @@ Fonte 12 V no conector J1 → diodo D2 → interruptor SW1 → U1 (IN); U1 (OUT)
 - O D2 (1N5819, Schottky) impede que um plugue com polaridade invertida chegue ao LM317. Ele derruba cerca de 0,4 V; a entrada mínima da fonte fica em **6,75 V**, e os 12 V sobram.
 - O LM317 precisa de uma corrente mínima de uns 3,5 mA para regular; o piso de 4,3 mA fica logo acima. **Não use um reostato maior que 220 Ω.**
 - Dissipação: U1 até 133 mW, sem dissipador.
-- O reostato é linear (é o que se acha em 220 Ω); a mudança de brilho fica concentrada no lado claro.
+- O reostato é linear e de 24 mm (é o que se acha em 220 Ω); a mudança de brilho fica concentrada no lado claro. A tolerância usual é de ±20 %: no pior caso, 264 Ω dá 3,8 mA, ainda acima do mínimo do LM317.
 - Brilho sem PWM de propósito: com a câmera do celular, PWM gera faixas na imagem.
 
 ### Plano de teste com o multímetro
@@ -162,7 +162,7 @@ A ordem é a do manual de construção (os mesmos passos, com as imagens e o det
 8. Prove a lâmina (76 × 26 × 1 mm) no canal: ela deve entrar e sair sem esforço e sem folga lateral visível. Se prender, use o gabarito G2.
 9. Instale o interruptor KCD1-101, de fora para dentro, no recorte de 21,2 × 15,0 mm da parede frontal, até as travas estalarem.
 10. **v2:** instale o conector DC-022B no furo de ⌀ 7,8 mm da parede direita (porca por fora, terminais para dentro).
-11. **v2:** instale o reostato no furo de ⌀ 7,5 mm da frente, com a porca por fora, e encaixe o botão.
+11. **v2:** instale o reostato no furo de ⌀ 10,2 mm da frente (o corpo de ⌀ 24 mm fica dentro da caixa), com a porca por fora, e encaixe o botão.
 
 **Fase 4: ligação, teste e fechamento**
 12. Ligue os fios do painel aos pads, nas cores da lista de ligações, e deixe folga para a tampa abrir. **v1:** interruptor SW1 (vermelho no terminal 1 e no pad SW1 A, laranja no terminal 2 e no pad SW1 B). **v2:** conector J1 (vermelho no pad J1 VIN, preto no J1 GND), interruptor SW1 (A e B) e os três terminais do reostato RV1 (amarelo, verde e azul nos pads pin1, pin2 e pin3). Isole as soldas com termorretrátil.

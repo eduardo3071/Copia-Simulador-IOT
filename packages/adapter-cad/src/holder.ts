@@ -77,7 +77,7 @@ export interface HolderParams {
   /** Panel DC barrel jack DC-022B (5.5 x 2.1 mm plug, 7.8 mm panel hole per seller listings) on the right wall. */
   jackDiameter: number;
   jackY: number;
-  /** Rheostat shaft hole on the front wall (6 mm shaft, 7.5 mm hole). */
+  /** Rheostat bushing hole on the front wall (24N1 potentiometer: 6 mm shaft, bushing of about 3/8 in = 9.5 mm, hole of 10.2 mm). */
   knobDiameter: number;
   knobX: number;
   /** Driver board (LM317, R1, C1...): M3 holes `holeInset` from the edges, standing on the lid. v1 is 40 x 25 mm in front of the LED, v2 is 70 x 25 mm where the battery would be. */
@@ -164,8 +164,9 @@ export const DEFAULT_HOLDER_PARAMS: HolderParams = {
   switchCutout: { x: -25, width: 21.2, height: 15 },
   jackDiameter: 7.8,
   jackY: 0,
-  knobDiameter: 7.5,
-  knobX: 25,
+  knobDiameter: 10.2,
+  // the body of the potentiometer is 24 mm wide: at x = 16 it ends at x = 28, 4 mm from the corner post of the box
+  knobX: 16,
   driverBoards: {
     pilha: { width: 40, depth: 25, holeInset: 3.5, standoffHeight: 6, x: 8, y: -19 },
     fonte: { width: 70, depth: 25, holeInset: 3.5, standoffHeight: 6, x: 0, y: 38 },
