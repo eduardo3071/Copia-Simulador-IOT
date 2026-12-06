@@ -47,7 +47,7 @@ Os arquivos `*-impressao.stl` já estão deitados sobre a face de trás da colun
 | Lâmina | 76 × 26 × 1 mm | padrão, **não medida** |
 | Pilha 9 V | 48,5 × 26,5 × 17,5 mm | padrão |
 | Interruptor de balancim KCD1-101 (furo) | 21,2 × 15,0 mm | guia da LCSC; **não conferido** |
-| Conector DC-022B (furo) | 7,8 mm | anúncios de venda; **não conferido** |
+| Conector DC-022 (furo) | 12 mm | catálogo do projeto (11 a 12 mm); **não conferido**, meça o conector comprado |
 
 Alturas resultantes: lente frontal a 0,8 mm acima da lâmina, tubo externo de z = 113,2 a 228,2 mm, anel da abraçadeira (22 mm) no topo.
 
@@ -79,7 +79,7 @@ A lista completa de compras, com o que digitar na loja e a confiança em cada n�
 | ID | Qtd | Item |
 |---|---|---|
 | PS1 | 1 | Fonte 12 V, 1 A (a mesma da 1000x), plugue P4 5,5 × 2,1 mm com centro positivo |
-| J1 | 1 | Conector P4 fêmea de painel DC-022B (furo de 7,8 mm) |
+| J1 | 1 | Jack P4 fêmea de painel DC-022, 2,1 mm (furo de 12 mm) |
 | D2 | 1 | Diodo 1N5819 (Schottky 1 A) |
 | RV1 | 1 | Reostato linear 220 Ω de 24 mm (24N1 B220R), eixo de 6 mm, e botão com seta e parafuso KN-138B. O WH148 mini não existe em 220 Ω |
 
@@ -161,7 +161,7 @@ A ordem é a do manual de construção (os mesmos passos, com as imagens e o det
 7. Com a caixa de cabeça para baixo, cole o difusor (⌀ 26 × 0,8 mm) no encaixe do teto, por dentro, com um cordão fino de cola quente (W3) na borda, sem cobrir a janela de ⌀ 24 mm.
 8. Prove a lâmina (76 × 26 × 1 mm) no canal: ela deve entrar e sair sem esforço e sem folga lateral visível. Se prender, use o gabarito G2.
 9. Instale o interruptor KCD1-101, de fora para dentro, no recorte de 21,2 × 15,0 mm da parede frontal, até as travas estalarem.
-10. **v2:** instale o conector DC-022B no furo de ⌀ 7,8 mm da parede direita (porca por fora, terminais para dentro).
+10. **v2:** instale o conector DC-022 no furo de ⌀ 12 mm da parede direita (porca por fora, terminais para dentro).
 11. **v2:** instale o reostato no furo de ⌀ 10,2 mm da frente (o corpo de ⌀ 24 mm fica dentro da caixa), com a porca por fora, e encaixe o botão com parafuso KN-138B (⌀ 23,8 mm).
 
 **Fase 4: ligação, teste e fechamento**

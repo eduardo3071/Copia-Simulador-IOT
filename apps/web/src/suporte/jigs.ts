@@ -8,7 +8,7 @@ export const JIGS: { id: string; file: string; title: string; series: Series[] }
     { name: "Interruptor KCD1-101", id: "SW1", sizes: ["20,8×14,6", "21,0×14,8", "21,2×15,0", "21,4×15,2", "21,6×15,4"], param: "switchCutout (largura e altura)" },
     { name: "Flange do LED", id: "D1", sizes: ["5,8", "6,0", "6,2", "6,4", "6,6"], param: "ledFlange = valor escolhido − 0,4" },
     { name: "Furo-piloto M3", id: "H1", sizes: ["2,4", "2,6", "2,8"], param: "pilotHole (entra apertado e rosqueia)" },
-    { name: "Conector DC-022B", id: "J1", sizes: ["7,6", "7,8", "8,0", "8,2"], param: "jackDiameter" },
+    { name: "Conector DC-022", id: "J1", sizes: ["11,0", "11,5", "12,0", "12,5"], param: "jackDiameter" },
     { name: "Rosca do reostato 24N1", id: "RV1", sizes: ["9,6", "9,9", "10,2", "10,5", "10,8"], param: "knobDiameter" },
   ] },
   { id: "G3", file: "calibracao-bateria.stl", title: "Gabarito da bateria", series: [
@@ -26,7 +26,7 @@ export const JIG_TEXT: Record<string, { zh: string; en: string }> = {
   "Interruptor KCD1-101": { zh: "开关 KCD1-101", en: "Switch KCD1-101" },
   "Flange do LED": { zh: "LED 法兰", en: "LED flange" },
   "Furo-piloto M3": { zh: "M3 底孔", en: "M3 pilot hole" },
-  "Conector DC-022B": { zh: "插座 DC-022B", en: "Jack DC-022B" },
+  "Conector DC-022": { zh: "插座 DC-022", en: "Jack DC-022" },
   "Rosca do reostato 24N1": { zh: "24N1 电位器螺纹", en: "Rheostat 24N1 thread" },
   "Bateria 9 V": { zh: "9 V 电池", en: "9 V battery" },
   "tubeDiameter = valor escolhido − 0,2": { zh: "tubeDiameter = 选定值 − 0.2", en: "tubeDiameter = chosen value − 0.2" },

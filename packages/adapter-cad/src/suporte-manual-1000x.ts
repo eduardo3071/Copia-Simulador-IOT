@@ -94,7 +94,7 @@ export function bom1000x(): BomRow[] {
     row("HS1", bi("Dissipador redondo de alumínio", "圆形铝散热片", "Round aluminium heatsink"), 1, "comprada"),
     row("DR1", bi("Driver de corrente constante de 350 mA, entrada de 12 V", "350 mA 恒流驱动模块，12 V 输入", "Constant-current driver, 350 mA, 12 V input"), 1, "comprada"),
     cat("D2"), cat("SW1"),
-    row("J1", bi("Conector P4 de painel DC-022B", "P4 面板插座 DC-022B", "P4 panel jack DC-022B"), 1, "comprada"),
+    row("J1", bi("Conector P4 de painel DC-022", "P4 面板插座 DC-022", "P4 panel jack DC-022"), 1, "comprada"),
     row("PS1", bi("Fonte chaveada de 12 V e 1 A, plugue P4 de centro positivo", "12 V 1 A 开关电源，P4 插头，中心正极", "12 V 1 A switching adapter, P4 plug, positive centre"), 1, "comprada"),
     row("PCB1", bi("Placa ilhada 40 × 25 mm (leva o driver)", "40 × 25 mm 万用板（承载驱动模块）", "Perforated board 40 × 25 mm (carries the driver)"), 1, "comprada"),
     row("H1", cat("H1").name, 4, "comprada", "M3 × 10"),

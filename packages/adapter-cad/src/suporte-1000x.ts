@@ -60,7 +60,7 @@ export function componentes1000x(layout: HolderLayout = layoutEconomica1000x()):
     { id: "PCB1", name: "Placa ilhada 40 × 25 mm", dims: "40 × 25 × 1,6 mm, furos M3 a 3,5 mm das bordas", evidence: "medido", note: "leva o driver e o diodo D2; cortada de uma placa ilhada de 5 × 7 cm" },
     { id: "D2", name: "Diodo 1N5819", dims: "DO-41, 5 × ⌀ 2,7 mm", evidence: "fonte", note: "proteção contra plugue ao contrário, antes do driver" },
     { id: "SW1", name: "Chave KCD1-101", dims: `recorte ${f(p.switchCutout.width)} × ${f(p.switchCutout.height)} mm`, evidence: "fonte", note: "LCSC" },
-    { id: "J1", name: "Conector P4 DC-022B", dims: `furo ⌀ ${f(p.jackDiameter)} mm`, evidence: "fonte", note: "5,5 × 2,1 mm; furo de 7,8 mm na maioria dos anúncios" },
+    { id: "J1", name: "Conector P4 DC-022", dims: `furo ⌀ ${f(p.jackDiameter)} mm`, evidence: "suposto", note: "5,5 × 2,1 mm; o DC-022 simples pede furo de 11 a 12 mm (o DC-022B, 7,8 mm): medir o conector comprado" },
     { id: "PS1", name: "Fonte chaveada 12 V 1 A", dims: "plugue P4 5,5 × 2,1 mm, centro positivo", evidence: "fonte", note: "Usinainfo" },
     { id: "H1", name: "Parafuso M3 × 10 da tampa", dims: `4 × M3 × 10, furos de ⌀ ${f(p.screwHole)} mm na tampa`, evidence: "calculado", note: "prendem a tampa nos 4 cantos; piloto de ⌀ 2,6 mm no PLA" },
     { id: "H2", name: "Parafuso M3 × 16 da abraçadeira", dims: `2 × M3 × 16, furos de ⌀ ${f(p.screwHole)} mm`, evidence: "calculado", note: "atravessam a orelha da abraçadeira M2 e entram 8 mm na outra" },

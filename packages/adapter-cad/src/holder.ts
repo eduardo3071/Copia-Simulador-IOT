@@ -74,7 +74,7 @@ export interface HolderParams {
   windowMargin: number;
   ledWindowDiameter: number;
   switchCutout: { x: number; width: number; height: number };
-  /** Panel DC barrel jack DC-022B (5.5 x 2.1 mm plug, 7.8 mm panel hole per seller listings) on the right wall. */
+  /** Panel DC barrel jack DC-022 (5.5 x 2.1 mm plug) on the right wall: the plain DC-022 needs a panel hole of 11 to 12 mm (the DC-022B needs 7.8 mm). */
   jackDiameter: number;
   jackY: number;
   /** Rheostat bushing hole on the front wall (24N1 potentiometer: 6 mm shaft, bushing of about 3/8 in = 9.5 mm, hole of 10.2 mm). */
@@ -162,7 +162,7 @@ export const DEFAULT_HOLDER_PARAMS: HolderParams = {
   windowMargin: 22,
   ledWindowDiameter: 24,
   switchCutout: { x: -25, width: 21.2, height: 15 },
-  jackDiameter: 7.8,
+  jackDiameter: 12,
   jackY: 0,
   knobDiameter: 10.2,
   // the body of the potentiometer is 24 mm wide: at x = 16 it ends at x = 28, 4 mm from the corner post of the box

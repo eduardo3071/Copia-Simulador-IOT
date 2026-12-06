@@ -63,12 +63,12 @@
     "name": "conector-dc",
     "kind": "round",
     "sizes": [
-      7.6,
-      7.8,
-      8,
-      8.2
+      11,
+      11.5,
+      12,
+      12.5
     ],
-    "uses": "rosca do conector DC-022B de painel (furo de 7,8 mm segundo anúncios de venda)"
+    "uses": "rosca do conector DC-022 de painel (furo de 11 a 12 mm; o DC-022B pede 7,8 mm)"
   },
   {
     "name": "eixo-reostato",

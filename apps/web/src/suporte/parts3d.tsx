@@ -288,15 +288,15 @@ export function RockerSwitch() {
 }
 
 /**
- * DC-022B panel jack for a 5.5 x 2.1 mm plug. Frame as the switch: origin on the outer face of the wall, +y into the box.
+ * DC-022 panel jack (12 mm hole) for a 5.5 x 2.1 mm plug. Frame as the switch: origin on the outer face of the wall, +y into the box.
  * Tips of the two lugs are at y = 21.4.
  */
 export function PowerJack() {
   return (
     <group>
-      <Cyl r={5.4} len={1.4} axis="y" pos={[0, -0.7, 0]} color="#c9ced6" seg={6} extra={{ metal: 0.5, rough: 0.35 }} />
-      <Cyl r={3.6} len={5} axis="y" pos={[0, 1.2, 0]} color="#1d2027" />
-      <Cyl r={2.7} len={0.2} axis="y" pos={[0, -0.05, 0]} color="#0b0c10" seg={24} />
+      <Cyl r={7.2} len={1.6} axis="y" pos={[0, -0.8, 0]} color="#c9ced6" seg={6} extra={{ metal: 0.5, rough: 0.35 }} />
+      <Cyl r={5.7} len={5} axis="y" pos={[0, 1.2, 0]} color="#1d2027" />
+      <Cyl r={3.1} len={0.2} axis="y" pos={[0, -0.05, 0]} color="#0b0c10" seg={24} />
       <Cyl r={1} len={7} axis="y" pos={[0, 3, 0]} color="#d5dae0" seg={14} />
       <Box size={[9, 12.4, 11]} pos={[0, 8.2, 0]} color="#23272f" extra={{ rough: 0.5 }} />
       {[3.2, -3.2].map((x) => (

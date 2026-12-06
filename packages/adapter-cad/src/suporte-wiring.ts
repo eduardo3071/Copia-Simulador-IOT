@@ -159,7 +159,7 @@ export function obstacles(version: SuporteVersion): Obstacle[] {
   out.push(box("SW1", [p.switchCutout.x, wallIn + 7, 20], [20.6, 14, 14.6]));
   if (version === "v1" && layout.cradle) out.push(box("BT1", [0, p.batteryY, 13], [49.6, 28.4, 26]));
   if (version === "v2") {
-    out.push(box("J1", [layout.box.xMax - p.wall - 7, p.jackY, 17.5], [14, 11, 11]));
+    out.push(box("J1", [layout.box.xMax - p.wall - 7, p.jackY, 18], [14, 13, 13]));
     out.push(box("RV1", [p.knobX, wallIn + 5.5, 20], [25, 11.4, 25]));
   }
   return out;

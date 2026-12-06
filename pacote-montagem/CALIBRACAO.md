@@ -5,7 +5,7 @@ Em vez de medir com paquímetro, imprima duas placas pequenas e prove as peças 
 | Arquivo | Tamanho | Para quê |
 |---|---|---|
 | `calibracao-tubo.stl` | 270 × 48 × 3,6 mm | diâmetro do tubo externo do pregoscópio |
-| `calibracao-pecas.stl` | 174 × 208 × 3,6 mm | lâmina, interruptor, LED, parafuso M3, conector DC-022B e eixo do reostato |
+| `calibracao-pecas.stl` | 174 × 208 × 3,6 mm | lâmina, interruptor, LED, parafuso M3, conector DC-022 e eixo do reostato |
 | `calibracao-bateria.stl` | 252 × 42 × 3,6 mm | bateria 9 V (a peça é grande demais para a placa de peças) |
 
 Imprima com as **mesmas configurações das peças finais** (PLA, 0,2 mm, mesmo bico), deitadas e sem suportes. Cada série cresce da esquerda para a direita. Os pontinhos em relevo acima de cada furo indicam a posição: 1 ponto é o primeiro furo, 2 pontos o segundo, e assim por diante.
@@ -20,7 +20,7 @@ Experimente a peça real em cada furo, do menor para o maior, e escolha o **meno
 | `interruptor` | 20,8×14,6 · 21,0×14,8 · 21,2×15,0 · 21,4×15,2 · 21,6×15,4 | interruptor KCD1-101 de frente | `switchCutout` (largura e altura) = valor escolhido |
 | `led` | 5,8 · 6,0 · 6,2 · 6,4 · 6,6 | flange do LED de 5 mm | `ledFlange` = valor escolhido − 0,4 |
 | `parafuso-m3` | 2,4 · 2,6 · 2,8 | parafuso M3 autoatarraxante | `pilotHole` = valor onde ele entra apertado, mas rosqueia |
-| `conector-dc` | 7,6 · 7,8 · 8,0 · 8,2 | rosca do conector DC-022B (v2) | `jackDiameter` = valor escolhido |
+| `conector-dc` | 11,0 · 11,5 · 12,0 · 12,5 | rosca do conector DC-022 (v2) | `jackDiameter` = valor escolhido |
 | `eixo-reostato` | 9,6 · 9,9 · 10,2 · 10,5 · 10,8 | rosca da bucha do reostato 24N1 (v2), cerca de 3/8 pol | `knobDiameter` = valor escolhido |
 | `bateria` (G3) | 48,6×26,6 · 49,1×27,1 · 49,6×27,6 · 50,1×28,1 | bateria 9 V | `batteryFit` = valor escolhido − medida da bateria |
 
