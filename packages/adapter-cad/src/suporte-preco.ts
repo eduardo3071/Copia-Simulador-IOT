@@ -110,8 +110,8 @@ export const COST_LINES: CostLine[] = [
     source: { store: "Shopee (via escorregaopreco.com.br)", url: "", price: 16.99, pack: 10, confidence: "anuncio", note: "kit de 10 DC-022B visto na busca (Shopee), endereço não guardado; a página da Usinainfo não mostrou preço" } },
   { id: "RV1", label: "Potenciômetro linear 220 Ω, 24 mm (24N1 B220R)", versions: ["v2"], perUnit: 1, unit: "un",
     source: { store: "Mult Comercial", url: "https://www.multcomercial.com.br/potenciometro-24mm-linear-eixo-metalico-com-35mm-24n1-220r-a-1m.html", price: 9.8, pack: 1, confidence: "pagina", note: "a página mostrava estoque 0 em 05/12/2026; eixo e rosca não informados: meça ao receber" } },
-  { id: "RV1-knob", label: "Knob de alumínio A23x17 para eixo estriado de 6 mm", versions: ["v2"], perUnit: 1, unit: "un",
-    source: { store: "Mult Comercial", url: "https://www.multcomercial.com.br/knob-de-aluminio-para-potenciometro-de-eixo-estriado-a23x17-preto.html", price: 3.5, pack: 1, confidence: "pagina", note: "só serve se o eixo do 24N1 for estriado; se for liso, use um knob com parafuso" } },
+  { id: "RV1-knob", label: "Knob com seta e parafuso KN-138B (eixo de 6,0 a 6,4 mm)", versions: ["v2"], perUnit: 1, unit: "un",
+    source: { store: "Mult Comercial", url: "https://www.multcomercial.com.br/knob-com-seta-e-com-parafuso-kn-138b.html", price: 10, pack: 1, confidence: "pagina", note: "⌀ 23,8 mm, altura 14 mm; fixa com parafuso, serve em eixo liso ou estriado" } },
   { id: "D2", label: "Diodo 1N5819", versions: ["v2"], perUnit: 1, unit: "un",
     source: { store: bau, url: "https://www.baudaeletronica.com.br/produto/diodo-1n5819.html", price: 0.21, pack: 1, confidence: "pagina" } },
 ];

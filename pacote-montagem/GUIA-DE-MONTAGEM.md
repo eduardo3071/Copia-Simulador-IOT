@@ -81,7 +81,7 @@ A lista completa de compras, com o que digitar na loja e a confiança em cada n�
 | PS1 | 1 | Fonte 12 V, 1 A (a mesma da 1000x), plugue P4 5,5 × 2,1 mm com centro positivo |
 | J1 | 1 | Conector P4 fêmea de painel DC-022B (furo de 7,8 mm) |
 | D2 | 1 | Diodo 1N5819 (Schottky 1 A) |
-| RV1 | 1 | Reostato linear 220 Ω de 24 mm (24N1 B220R), eixo de 6 mm, e botão. O WH148 mini não existe em 220 Ω |
+| RV1 | 1 | Reostato linear 220 Ω de 24 mm (24N1 B220R), eixo de 6 mm, e botão com seta e parafuso KN-138B. O WH148 mini não existe em 220 Ω |
 
 ## 5. Eletrônica
 As duas versões usam o LM317 como **fonte de corrente**: o LM317 mantém 1,25 V sobre R1, então a corrente do LED é 1,25 V ÷ R1, não importa a tensão de entrada (acima do mínimo).
@@ -162,7 +162,7 @@ A ordem é a do manual de construção (os mesmos passos, com as imagens e o det
 8. Prove a lâmina (76 × 26 × 1 mm) no canal: ela deve entrar e sair sem esforço e sem folga lateral visível. Se prender, use o gabarito G2.
 9. Instale o interruptor KCD1-101, de fora para dentro, no recorte de 21,2 × 15,0 mm da parede frontal, até as travas estalarem.
 10. **v2:** instale o conector DC-022B no furo de ⌀ 7,8 mm da parede direita (porca por fora, terminais para dentro).
-11. **v2:** instale o reostato no furo de ⌀ 10,2 mm da frente (o corpo de ⌀ 24 mm fica dentro da caixa), com a porca por fora, e encaixe o botão.
+11. **v2:** instale o reostato no furo de ⌀ 10,2 mm da frente (o corpo de ⌀ 24 mm fica dentro da caixa), com a porca por fora, e encaixe o botão com parafuso KN-138B (⌀ 23,8 mm).
 
 **Fase 4: ligação, teste e fechamento**
 12. Ligue os fios do painel aos pads, nas cores da lista de ligações, e deixe folga para a tampa abrir. **v1:** interruptor SW1 (vermelho no terminal 1 e no pad SW1 A, laranja no terminal 2 e no pad SW1 B). **v2:** conector J1 (vermelho no pad J1 VIN, preto no J1 GND), interruptor SW1 (A e B) e os três terminais do reostato RV1 (amarelo, verde e azul nos pads pin1, pin2 e pin3). Isole as soldas com termorretrátil.
