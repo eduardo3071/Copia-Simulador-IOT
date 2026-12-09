@@ -367,6 +367,26 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .manual-doc .warn-note { margin: 8px 0; padding: 6px 10px; background: #fdecea; border-left: 3px solid #d9362b; }
 .manual-doc .step p, .step-viewer .step-text p { white-space: pre-line; }
 .manual-doc .step-phase { margin: 0 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #b35c00; }
+.step-text .rich-line { display: block; }
+.manual-doc .step-text strong, .step-viewer .step-text strong, .part-card strong { color: #9a1c1c; }
+.part-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+.part-card { border: 1px solid #d6dbe3; border-left: 4px solid #ff8a1f; border-radius: 6px; padding: 8px 10px; background: #fffdf8; break-inside: avoid; page-break-inside: avoid; font-size: 12px; }
+.part-card-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.part-card ol { margin: 4px 0 6px 18px; padding: 0; }
+.part-card li { margin: 2px 0; }
+.part-card .warn-note, .part-card .check-note { margin: 4px 0; font-size: 11.5px; }
+.part-drawing { width: 100%; max-height: 120px; background: #fff; border-radius: 4px; }
+.order-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #ff8a1f; color: #1f2733; font-weight: 700; font-size: 11px; }
+.board-map { width: 100%; max-width: 760px; display: block; margin: 6px auto 10px; }
+.manual-doc .sheet.step .part-cards { grid-column: 1 / -1; }
+@media print {
+  .manual-doc .part-cards { grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0; }
+  .manual-doc .part-card { font-size: 9.5px; padding: 2mm 3mm; }
+  .manual-doc .part-card .warn-note, .manual-doc .part-card .check-note { font-size: 9px; padding: 1mm 2mm; }
+  .manual-doc .part-drawing { max-height: 26mm; }
+  .manual-doc .board-map { max-width: 175mm; }
+}
+.order-table td { vertical-align: top; }
 .manual-doc .step-min { float: right; font-size: 12px; font-weight: 400; color: #4b5666; }
 .manual-doc .schematic-fig { margin: 0 0 10px; }
 .manual-doc .schematic-fig img { width: 100%; display: block; border: 1px solid #c4ccd8; }

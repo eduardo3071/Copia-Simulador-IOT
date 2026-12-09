@@ -39,15 +39,15 @@
 • Apoie a placa PCB1 (40 × 25 mm) na bancada, com a serigrafia para cima e as trilhas para baixo.
 • Solde dos componentes mais baixos para os mais altos: primeiro o resistor R1 (68 Ω: azul, cinza, preto, dourado, marrom), depois o capacitor C1 (100 nF, marcado 104, sem polaridade) e por último o regulador U1 (LM317T).
 • Encaixe cada componente nos furos desenhados na serigrafia, vire a placa, aqueça o pad e a perna juntos por 2 a 3 segundos, aplique a solda e corte a sobra da perna rente à solda.
-• O U1 fica com o rótulo para a frente, na ordem ADJ, OUT, IN da esquerda para a direita, e a aleta metálica virada para trás.
+• O U1 fica com o **rótulo para a frente**, na ordem **ADJ, OUT, IN da esquerda para a direita**, e a **aleta metálica virada para trás**.
 • Cada solda deve ficar brilhante e em forma de cone, sem encostar na trilha vizinha.
-• Antes de ligar qualquer coisa, ponha o multímetro em continuidade e confirme que não há curto entre IN e GND, nem entre OUT e GND.";"按 Gerber 焊盘将稳压器 U1、电阻 R1 (68 Ω) 和电容 C1 (100 nF)焊到 PCB1（40 × 25 mm）上。U1 标签朝前，从左到右依次为 ADJ、OUT、IN。用 M3 × 8 螺钉 (H3) 把板固定在盖板的 4 个立柱上。按连接顺序一节，把 LED 和其他元件的导线焊到标记的焊盘上。";"Tools: soldering iron of 30 to 60 W at about 300 °C, 0.8 mm solder, side cutters and multimeter.
+• Antes de ligar qualquer coisa, ponha o multímetro em continuidade e **confirme que não há curto entre IN e GND, nem entre OUT e GND**.";"按 Gerber 焊盘将稳压器 U1、电阻 R1 (68 Ω) 和电容 C1 (100 nF)焊到 PCB1（40 × 25 mm）上。U1 标签朝前，从左到右依次为 ADJ、OUT、IN。用 M3 × 8 螺钉 (H3) 把板固定在盖板的 4 个立柱上。按连接顺序一节，把 LED 和其他元件的导线焊到标记的焊盘上。";"Tools: soldering iron of 30 to 60 W at about 300 °C, 0.8 mm solder, side cutters and multimeter.
 • Rest the board PCB1 (40 × 25 mm) on the bench, silkscreen up and traces down.
 • Solder from the lowest parts to the tallest: first the resistor R1 (68 Ω: blue, grey, black, gold, brown), then the capacitor C1 (100 nF, marked 104, no polarity) and last the regulator U1 (LM317T).
 • Push each part into the holes drawn on the silkscreen, turn the board over, heat the pad and the leg together for 2 to 3 seconds, feed the solder and cut the leftover leg flush with the solder.
-• U1 faces forward with its label, in the order ADJ, OUT, IN from left to right, and the metal tab facing back.
+• **U1 faces forward with its label**, in the order **ADJ, OUT, IN from left to right**, and the **metal tab facing back**.
 • Every joint must be shiny and cone-shaped, without touching the next trace.
-• Before powering anything, set the multimeter to continuity and confirm that there is no short between IN and GND, nor between OUT and GND.";"";""
+• Before powering anything, set the multimeter to continuity and **confirm that there is no short between IN and GND, nor between OUT and GND**.";"";""
 "Passos de montagem";"Aleta do U1 para trás; soldas brilhantes; nenhum curto entre IN, OUT e GND.";"U1 散热片朝后；任何焊点不得相碰。";"Tab of U1 facing back; shiny joints; no short between IN, OUT and GND.";"";""
 "Passos de montagem";"Ferro de soldar a 300 °C: apoie-o no suporte e não toque na ponta. Solde em local ventilado.";"烙铁温度约 300 °C：使用后放回烙铁架，勿触碰烙铁头。请在通风处焊接。";"Soldering iron at 300 °C: rest it in its stand and never touch the tip. Solder in a ventilated place.";"";""
 "Passos de montagem";"Fixar a placa na tampa (M3, H3)";"底盖：驱动板 (PCB1, U1, R1, C1)";"Fix the board to the lid (M3, H3)";"";""
@@ -62,23 +62,23 @@
 "Passos de montagem";"Não aperte demais: o PLA racha. Pare quando o parafuso encostar.";"不要拧得过紧：PLA 会开裂。螺钉贴合即停。";"Do not overtighten: PLA cracks. Stop when the screw seats.";"";""
 "Passos de montagem";"Pilha de 9 V no berço (BT1)";"底盖：9 V 电池 (BT1)";"9 V battery in the cradle (BT1)";"";""
 "Passos de montagem";"• Encaixe a pilha de 9 V (6F22) no berço da tampa, com os terminais voltados para o lado esquerdo.
-• Com o clipe ainda solto da pilha, solde o fio vermelho do clipe no pad BT1 POS e o fio preto no pad BT1 NEG.
-• Só depois encaixe o clipe nos terminais da pilha. Se o clipe for encaixado antes, a placa já fica energizada enquanto você solda.
+• **Com o clipe ainda solto da pilha**, solde o **fio vermelho do clipe no pad BT1 POS** e o **fio preto no pad BT1 NEG**.
+• **Só depois** encaixe o clipe nos terminais da pilha. Se o clipe for encaixado antes, a placa já fica energizada enquanto você solda.
 • Confira a polaridade: o fio vermelho (positivo) vai ao pad BT1 POS.";"将 9 V 电池放入盖板电池仓。把电池扣红线焊到 BT1 POS 焊盘，黑线焊到 BT1 NEG 焊盘，然后再把电池扣扣到电池上。开关 SW1 的导线焊到 SW1 A 和 B 焊盘。";"• Seat the 9 V battery (6F22) in the cradle of the lid, with the terminals toward the left side.
-• With the clip still off the battery, solder the red wire of the clip to the pad BT1 POS and the black wire to the pad BT1 NEG.
-• Only then snap the clip onto the battery terminals. If the clip is snapped on first, the board is already live while you solder.
+• **With the clip still off the battery**, solder the **red wire of the clip to the pad BT1 POS** and the **black wire to the pad BT1 NEG**.
+• **Only then** snap the clip onto the battery terminals. If the clip is snapped on first, the board is already live while you solder.
 • Check the polarity: the red wire (positive) goes to the pad BT1 POS.";"";""
 "Passos de montagem";"Vermelho no pad BT1 POS e preto no BT1 NEG; clipe encaixado por último.";"底盖：9 V 电池 (BT1)";"Red on the pad BT1 POS and black on BT1 NEG; clip snapped on last.";"";""
 "Passos de montagem";"Confira a polaridade antes de ligar: LED (perna longa +), diodo (faixa = cátodo), plugue de centro positivo.";"通电前核对极性：LED 长脚为 +，二极管色环端为阴极，插头中心为正极。";"Check the polarity before powering up: LED (long leg +), diode (band = cathode), plug with positive centre.";"";""
 "Passos de montagem";"Montar o LED na tampa (D1)";"底盖：安装 LED (M3, D1)";"Mount the LED on the lid (D1)";"";""
 "Passos de montagem";"• Separe dois fios flexíveis de 24 AWG (W1), um laranja e um preto, com os comprimentos da lista de corte, e descasque 6 mm de cada ponta.
-• Enfie um pedaço de 10 mm de termorretrátil (W2) em cada fio e deixe a luva recuada, longe do calor.
-• Solde o fio laranja na perna longa do LED (ânodo, +) e o fio preto na perna curta (cátodo, −), por menos de 3 segundos em cada perna para não queimar o LED.
+• **Antes de soldar**, enfie um pedaço de 10 mm de termorretrátil (W2) em cada fio e deixe a luva recuada, longe do calor.
+• Solde o **fio laranja na perna longa do LED (ânodo, +)** e o **fio preto na perna curta (cátodo, −)**, por **menos de 3 segundos em cada perna** para não queimar o LED.
 • Corra uma luva sobre cada emenda e encolha com um soprador de ar quente, sem derreter a isolação do fio.
 • Encaixe o LED na sede do porta-LED da tampa M3, com o flange apoiado na sede.
 • Passe os fios pelo furo do porta-LED: eles saem pela fenda lateral, voltada para a placa. A tampa não tem furo para fora.";"将两根导线（W1）焊到 LED 引脚：橙色接长脚（阳极），黑色接短脚（阴极）。每个焊点套上热缩管（W2）。把 LED 装入底盖 M3 的 LED 座，导线沿座内孔向下，从侧面开槽引出，朝向驱动板。";"• Take two flexible wires of 24 AWG (W1), one orange and one black, in the lengths of the cut list, and strip 6 mm from each end.
-• Slip a 10 mm piece of heat-shrink (W2) over each wire and leave the sleeve pulled back, away from the heat.
-• Solder the orange wire to the long leg of the LED (anode, +) and the black wire to the short leg (cathode, −), for less than 3 seconds on each leg so the LED does not burn out.
+• **Before soldering**, slip a 10 mm piece of heat-shrink (W2) over each wire and leave the sleeve pulled back, away from the heat.
+• Solder the **orange wire to the long leg of the LED (anode, +)** and the **black wire to the short leg (cathode, −)**, for **less than 3 seconds on each leg** so the LED does not burn out.
 • Slide a sleeve over each joint and shrink it with a hot-air blower, without melting the insulation of the wire.
 • Seat the LED in the seat of the LED post of the lid M3, with the flange resting on the seat.
 • Run the wires through the hole of the LED post: they leave through the side slot, which faces the board. The lid has no hole through to the outside.";"";""
@@ -86,11 +86,11 @@
 "Passos de montagem";"Solde por menos de 3 segundos por perna para não queimar o LED. Ferro de soldar a 300 °C: apoie-o no suporte e não toque na ponta. Solde em local ventilado.";"每个引脚焊接不超过 3 秒，避免烧坏 LED。烙铁温度约 300 °C：使用后放回烙铁架，勿触碰烙铁头。请在通风处焊接。";"Solder each leg for less than 3 seconds so the LED does not burn out. Soldering iron at 300 °C: rest it in its stand and never touch the tip. Solder in a ventilated place.";"";""
 "Passos de montagem";"Ligar o LED à placa (D1, PCB1)";"底盖：驱动板 (PCB1, U1, R1, C1)";"Connect the LED to the board (D1, PCB1)";"";""
 "Passos de montagem";"• Leve os dois fios do LED pela fenda lateral até a placa e corte o excesso, deixando uma pequena folga.
-• Solde o fio laranja no pad D1 ANODO e o fio preto no pad D1 CATODO.
+• Solde o **fio laranja no pad D1 ANODO** e o **fio preto no pad D1 CATODO**.
 • Puxe de leve cada fio para provar a solda.
 • Confira que nenhum fio encosta na aleta do U1 nem passa por baixo da placa.
 • Prenda os fios soltos com um ponto de cola quente (W3).";"按 Gerber 焊盘将稳压器 U1、电阻 R1 (68 Ω) 和电容 C1 (100 nF)焊到 PCB1（40 × 25 mm）上。U1 标签朝前，从左到右依次为 ADJ、OUT、IN。用 M3 × 8 螺钉 (H3) 把板固定在盖板的 4 个立柱上。按连接顺序一节，把 LED 和其他元件的导线焊到标记的焊盘上。";"• Lead the two wires of the LED through the side slot to the board and trim the excess, leaving a little slack.
-• Solder the orange wire to the pad D1 ANODO and the black wire to the pad D1 CATODO.
+• Solder the **orange wire to the pad D1 ANODO** and the **black wire to the pad D1 CATODO**.
 • Pull each wire gently to test the joint.
 • Check that no wire touches the tab of U1 or runs under the board.
 • Tie down loose wires with a dab of hot glue (W3).";"";""
@@ -122,9 +122,9 @@
 "Passos de montagem";"Instalar o interruptor (SW1)";"安装开关 (SW1)";"Install the switch (SW1)";"";""
 "Passos de montagem";"• Empurre o interruptor KCD1-101 de fora para dentro no recorte de 21,2 × 15,0 mm da parede frontal, até as duas travas estalarem.
 • Puxe de leve para confirmar que ele não sai.
-• Os dois terminais ficam dentro da caixa. Deixe-os livres: os fios serão soldados mais adiante.";"将 KCD1-101 摇臂开关从前壁外侧推入 21.2 × 15.0 mm 开孔，直至卡扣弹出。两个接线端位于盒内。";"• Push the KCD1-101 switch from outside into the 21.2 × 15.0 mm cut-out of the front wall until the two tabs click.
+• Os dois terminais ficam dentro da caixa. **Deixe-os livres: os fios serão soldados mais adiante.**";"将 KCD1-101 摇臂开关从前壁外侧推入 21.2 × 15.0 mm 开孔，直至卡扣弹出。两个接线端位于盒内。";"• Push the KCD1-101 switch from outside into the 21.2 × 15.0 mm cut-out of the front wall until the two tabs click.
 • Pull gently to confirm that it does not come out.
-• The two terminals end up inside the box. Leave them free: the wires are soldered later.";"";""
+• The two terminals end up inside the box. **Leave them free: the wires are soldered later.**";"";""
 "Passos de montagem";"Ligar os fios do interruptor (SW1)";"底盖：9 V 电池 (BT1)";"Connect the wires of the switch (SW1)";"";""
 "Passos de montagem";"• Corte dois fios da lista de corte (um vermelho e um laranja) e descasque 6 mm de cada ponta.
 • Solde o fio vermelho no terminal 1 do interruptor SW1 e leve a outra ponta ao pad SW1 A; solde o fio laranja no terminal 2 e leve a outra ponta ao pad SW1 B.
@@ -138,10 +138,10 @@
 "Passos de montagem";"• Antes de fechar, ligue a alimentação (clipe encaixado na pilha) e o interruptor SW1.
 • Siga o plano de teste da seção de teste elétrico, ponto por ponto, na ordem da tabela, com o multímetro.
 • Todas as leituras devem ficar dentro da faixa e o LED deve acender.
-• Se uma leitura sair da faixa, desligue, pare e corrija antes de continuar: a coluna ""Se estiver fora"" da tabela diz onde procurar.";"关盖前接通电源，按电气测试一节的测试计划逐点测量。所有读数应在范围内且 LED 点亮。如有读数超出范围，请先排除故障再继续。";"• Before closing, switch the power on (clip snapped onto the battery) and the switch SW1.
+• **Se uma leitura sair da faixa, desligue, pare e corrija antes de continuar:** a coluna ""Se estiver fora"" da tabela diz onde procurar.";"关盖前接通电源，按电气测试一节的测试计划逐点测量。所有读数应在范围内且 LED 点亮。如有读数超出范围，请先排除故障再继续。";"• Before closing, switch the power on (clip snapped onto the battery) and the switch SW1.
 • Follow the test plan of the electrical test section, point by point, in the order of the table, with the multimeter.
 • Every reading must be inside its range and the LED must light.
-• If a reading is out of range, switch off, stop and fix it before going on: the column ""If out of range"" of the table says where to look.";"";""
+• **If a reading is out of range, switch off, stop and fix it before going on:** the column ""If out of range"" of the table says where to look.";"";""
 "Passos de montagem";"18,4 mA no LED";"LED 电流 18.4 mA";"18.4 mA in the LED";"";""
 "Passos de montagem";"Fechar a tampa (H1)";"合上底盖 (H1)";"Close the lid (H1)";"";""
 "Passos de montagem";"• Confira que nenhum fio está sobre a borda da caixa nem nos furos dos parafusos.
@@ -216,17 +216,17 @@
 "Passos de montagem";"Soldar a placa do driver (PCB1, U1, R1, C1, D2)";"底盖：驱动板 (PCB1, U1, R1, C1, D2)";"Solder the driver board (PCB1, U1, R1, C1, D2)";"";""
 "Passos de montagem";"Ferramentas: ferro de solda de 30 a 60 W a cerca de 300 °C, solda de 0,8 mm, alicate de corte e multímetro.
 • Apoie a placa PCB1 (70 × 25 mm) na bancada, com a serigrafia para cima e as trilhas para baixo.
-• Solde dos componentes mais baixos para os mais altos: primeiro o resistor R1 (68 Ω: azul, cinza, preto, dourado, marrom), o diodo D2 (1N5819, com a faixa para o lado do pad pin2), depois o capacitor C1 (100 nF, marcado 104, sem polaridade) e por último o regulador U1 (LM317T).
+• Solde dos componentes mais baixos para os mais altos: primeiro o resistor R1 (68 Ω: azul, cinza, preto, dourado, marrom), o diodo D2 (1N5819, **com a faixa para o lado do pad pin2**), depois o capacitor C1 (100 nF, marcado 104, sem polaridade) e por último o regulador U1 (LM317T).
 • Encaixe cada componente nos furos desenhados na serigrafia, vire a placa, aqueça o pad e a perna juntos por 2 a 3 segundos, aplique a solda e corte a sobra da perna rente à solda.
-• O U1 fica com o rótulo para a frente, na ordem ADJ, OUT, IN da esquerda para a direita, e a aleta metálica virada para trás.
+• O U1 fica com o **rótulo para a frente**, na ordem **ADJ, OUT, IN da esquerda para a direita**, e a **aleta metálica virada para trás**.
 • Cada solda deve ficar brilhante e em forma de cone, sem encostar na trilha vizinha.
-• Antes de ligar qualquer coisa, ponha o multímetro em continuidade e confirme que não há curto entre IN e GND, nem entre OUT e GND.";"按 Gerber 焊盘将稳压器 U1、电阻 R1 (68 Ω)、电容 C1 (100 nF) 和二极管 D2（色环端朝向 pin2 焊盘）焊到 PCB1（70 × 25 mm）上。U1 标签朝前，从左到右依次为 ADJ、OUT、IN。用 M3 × 8 螺钉 (H3) 把板固定在盖板的 4 个立柱上。按连接顺序一节，把 LED 和其他元件的导线焊到标记的焊盘上。";"Tools: soldering iron of 30 to 60 W at about 300 °C, 0.8 mm solder, side cutters and multimeter.
+• Antes de ligar qualquer coisa, ponha o multímetro em continuidade e **confirme que não há curto entre IN e GND, nem entre OUT e GND**.";"按 Gerber 焊盘将稳压器 U1、电阻 R1 (68 Ω)、电容 C1 (100 nF) 和二极管 D2（色环端朝向 pin2 焊盘）焊到 PCB1（70 × 25 mm）上。U1 标签朝前，从左到右依次为 ADJ、OUT、IN。用 M3 × 8 螺钉 (H3) 把板固定在盖板的 4 个立柱上。按连接顺序一节，把 LED 和其他元件的导线焊到标记的焊盘上。";"Tools: soldering iron of 30 to 60 W at about 300 °C, 0.8 mm solder, side cutters and multimeter.
 • Rest the board PCB1 (70 × 25 mm) on the bench, silkscreen up and traces down.
-• Solder from the lowest parts to the tallest: first the resistor R1 (68 Ω: blue, grey, black, gold, brown), the diode D2 (1N5819, with the band toward the pad pin2), then the capacitor C1 (100 nF, marked 104, no polarity) and last the regulator U1 (LM317T).
+• Solder from the lowest parts to the tallest: first the resistor R1 (68 Ω: blue, grey, black, gold, brown), the diode D2 (1N5819, **with the band toward the pad pin2**), then the capacitor C1 (100 nF, marked 104, no polarity) and last the regulator U1 (LM317T).
 • Push each part into the holes drawn on the silkscreen, turn the board over, heat the pad and the leg together for 2 to 3 seconds, feed the solder and cut the leftover leg flush with the solder.
-• U1 faces forward with its label, in the order ADJ, OUT, IN from left to right, and the metal tab facing back.
+• **U1 faces forward with its label**, in the order **ADJ, OUT, IN from left to right**, and the **metal tab facing back**.
 • Every joint must be shiny and cone-shaped, without touching the next trace.
-• Before powering anything, set the multimeter to continuity and confirm that there is no short between IN and GND, nor between OUT and GND.";"";""
+• Before powering anything, set the multimeter to continuity and **confirm that there is no short between IN and GND, nor between OUT and GND**.";"";""
 "Passos de montagem";"Fixar a placa na tampa (M3, H3)";"底盖：驱动板 (PCB1, U1, R1, C1, D2)";"Fix the board to the lid (M3, H3)";"";""
 "Passos de montagem";"• Pegue a tampa de fundo M3, com a face dos 4 suportes de 6 mm e do porta-LED para cima.
 • Apoie a placa PCB1 nos 4 suportes, com a seta FRENTE / FRONT da serigrafia voltada para o lado que será a frente da caixa (o lado do interruptor), e confira que os 4 furos da placa caem sobre os 4 furos dos suportes.
@@ -237,11 +237,11 @@
 • Shake it gently: the board must not move or touch the lid.";"";""
 "Passos de montagem";"Ligar o LED à placa (D1, PCB1)";"底盖：驱动板 (PCB1, U1, R1, C1, D2)";"Connect the LED to the board (D1, PCB1)";"";""
 "Passos de montagem";"• Leve os dois fios do LED pela fenda lateral até a placa e corte o excesso, deixando uma pequena folga.
-• Solde o fio laranja no pad D1 ANODO e o fio preto no pad D1 CATODO.
+• Solde o **fio laranja no pad D1 ANODO** e o **fio preto no pad D1 CATODO**.
 • Puxe de leve cada fio para provar a solda.
 • Confira que nenhum fio encosta na aleta do U1 nem passa por baixo da placa.
 • Prenda os fios soltos com um ponto de cola quente (W3).";"按 Gerber 焊盘将稳压器 U1、电阻 R1 (68 Ω)、电容 C1 (100 nF) 和二极管 D2（色环端朝向 pin2 焊盘）焊到 PCB1（70 × 25 mm）上。U1 标签朝前，从左到右依次为 ADJ、OUT、IN。用 M3 × 8 螺钉 (H3) 把板固定在盖板的 4 个立柱上。按连接顺序一节，把 LED 和其他元件的导线焊到标记的焊盘上。";"• Lead the two wires of the LED through the side slot to the board and trim the excess, leaving a little slack.
-• Solder the orange wire to the pad D1 ANODO and the black wire to the pad D1 CATODO.
+• Solder the **orange wire to the pad D1 ANODO** and the **black wire to the pad D1 CATODO**.
 • Pull each wire gently to test the joint.
 • Check that no wire touches the tab of U1 or runs under the board.
 • Tie down loose wires with a dab of hot glue (W3).";"";""
@@ -261,12 +261,12 @@
 • Turn the knob through its full travel: it must not rub on the wall.";"";""
 "Passos de montagem";"Ligar os fios do painel (J1, SW1, RV1)";"连接面板导线";"Connect the panel wires (J1, SW1, RV1)";"";""
 "Passos de montagem";"• Corte os fios do painel nos comprimentos da lista de corte e descasque 6 mm de cada ponta.
-• Conector J1: solde um fio vermelho no terminal positivo (centro do plugue) e leve a outra ponta ao pad J1 VIN; solde um fio preto no outro terminal e leve a outra ponta ao pad J1 GND. Confirme a polaridade com o multímetro.
+• Conector J1: solde um fio vermelho no terminal positivo (centro do plugue) e leve a outra ponta ao pad J1 VIN; solde um fio preto no outro terminal e leve a outra ponta ao pad J1 GND. **Confirme a polaridade com o multímetro.**
 • Interruptor SW1: fio vermelho no terminal 1 e no pad SW1 A; fio laranja no terminal 2 e no pad SW1 B.
 • Reostato RV1: fio amarelo no terminal 1 e no pad pin1, fio verde (cursor) no terminal 2 e no pad pin2, fio azul no terminal 3 e no pad pin3.
 • Deixe folga em todos os fios para a tampa abrir e fechar sem esticar nenhum.
 • Isole as soldas dos terminais com termorretrátil (W2) e prenda os fios soltos com um ponto de cola quente.";"把插座 J1（VIN 和 GND 焊盘）、开关 SW1（A 和 B 焊盘）和电位器 RV1 三个端子（pin1、pin2、pin3 焊盘）的导线焊到板上，颜色见连接顺序一节（红色为正极，黑色为地，电位器用黄、绿、蓝）。预留余量以便打开盖板。";"• Cut the panel wires to the lengths of the cut list and strip 6 mm from each end.
-• Jack J1: solder a red wire to the positive terminal (centre of the plug) and take the other end to the pad J1 VIN; solder a black wire to the other terminal and take the other end to the pad J1 GND. Confirm the polarity with the multimeter.
+• Jack J1: solder a red wire to the positive terminal (centre of the plug) and take the other end to the pad J1 VIN; solder a black wire to the other terminal and take the other end to the pad J1 GND. **Confirm the polarity with the multimeter.**
 • Switch SW1: red wire on terminal 1 and on the pad SW1 A; orange wire on terminal 2 and on the pad SW1 B.
 • Rheostat RV1: yellow wire on terminal 1 and on the pad pin1, green wire (wiper) on terminal 2 and on the pad pin2, blue wire on terminal 3 and on the pad pin3.
 • Leave slack in every wire so the lid can open and close without stretching any of them.
@@ -275,10 +275,10 @@
 "Passos de montagem";"• Antes de fechar, ligue a alimentação (fonte de 12 V no conector J1) e o interruptor SW1.
 • Siga o plano de teste da seção de teste elétrico, ponto por ponto, na ordem da tabela, com o multímetro.
 • Todas as leituras devem ficar dentro da faixa e o LED deve acender.
-• Se uma leitura sair da faixa, desligue, pare e corrija antes de continuar: a coluna ""Se estiver fora"" da tabela diz onde procurar.";"关盖前接通电源，按电气测试一节的测试计划逐点测量。所有读数应在范围内且 LED 点亮。如有读数超出范围，请先排除故障再继续。";"• Before closing, switch the power on (12 V adapter in the jack J1) and the switch SW1.
+• **Se uma leitura sair da faixa, desligue, pare e corrija antes de continuar:** a coluna ""Se estiver fora"" da tabela diz onde procurar.";"关盖前接通电源，按电气测试一节的测试计划逐点测量。所有读数应在范围内且 LED 点亮。如有读数超出范围，请先排除故障再继续。";"• Before closing, switch the power on (12 V adapter in the jack J1) and the switch SW1.
 • Follow the test plan of the electrical test section, point by point, in the order of the table, with the multimeter.
 • Every reading must be inside its range and the LED must light.
-• If a reading is out of range, switch off, stop and fix it before going on: the column ""If out of range"" of the table says where to look.";"";""
+• **If a reading is out of range, switch off, stop and fix it before going on:** the column ""If out of range"" of the table says where to look.";"";""
 "Passos de montagem";"18,4 a 4,3 mA no LED";"LED 电流 18.4 至 4.3 mA";"18.4 to 4.3 mA in the LED";"";""
 "Passos de montagem";"Ligar a fonte, foco e brilho (PS1)";"连接电源、对焦与亮度调节 (PS1)";"Connect the supply, focus and brightness (PS1)";"";""
 "Passos de montagem";"• Ligue a fonte de 12 V (PS1) ao conector J1 e ligue o interruptor SW1.

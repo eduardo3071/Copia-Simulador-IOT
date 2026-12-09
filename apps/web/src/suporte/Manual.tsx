@@ -6,6 +6,7 @@ import {
 import { ASSETS, NOMINAL_RETRACT, SuporteScene, type Fit, type Layer } from "./Scene.tsx";
 import { DOC_DATE, DOC_REV, Desenhos } from "./Desenhos.tsx";
 import { JIG_TEXT, JIGS } from "./jigs.ts";
+import { ElectricalOrderSheet, StepCards, StepText } from "./MontagemEletrica.tsx";
 import { Bi, LangContext, Tx, useLang, useTx, type DocLang } from "./lang.tsx";
 
 const ALL_LAYERS: Record<Layer, boolean> = { impressa: true, pregoscopio: true, eletronica: true, parafusos: true, lamina: true, fios: true };
@@ -243,6 +244,8 @@ function Doc({ version }: { version: SuporteVersion }) {
         <p className="small muted"><Bi t={T("Fio vermelho = positivo, preto = GND. O LM317 mantém 1,25 V sobre R1, então a corrente do LED fica fixa.", "红线为正极，黑线为地。LM317 在 R1 上保持 1.25 V，因此 LED 电流恒定。", "Red wire = positive, black = GND. The LM317 holds 1.25 V across R1, so the LED current stays fixed.")} /></p>
       </section>
 
+      <ElectricalOrderSheet version={version} />
+
       <div className="steps">
         {steps.map((s) => (
           <section className="sheet step" key={s.n}>
@@ -251,9 +254,10 @@ function Doc({ version }: { version: SuporteVersion }) {
             <figure className="step-fig">
               <img src={stepImage(version, s.n)} alt="" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
             </figure>
-            <Bi as="p" t={s.text} />
+            <StepText t={s.text} />
             {s.warn && <p className="warn-note"><b>⚠ </b><Bi t={s.warn} /></p>}
             {s.check && <p className="check-note"><b>✔ </b><Bi t={s.check} /></p>}
+            <StepCards version={version} stepTitle={s.title.pt} />
             {s.adds.filter((id) => id !== "WP").length > 0 && (
               <table className="data mini">
                 <thead><tr><th>ID</th><th><Tx pt="Peça neste passo" zh="本步零件" en="Part in this step" /></th><th><Tx pt="Qtd" zh="数量" en="Qty" /></th></tr></thead>
@@ -377,7 +381,8 @@ export function StepViewer({ version, start, onStep }: { version: SuporteVersion
       <div className="step-text">
         {step.phase && <p className="small muted"><Bi t={step.phase} /></p>}
         <h4><span className="step-n">{n}</span> / {steps.length} <Bi t={step.title} /></h4>
-        <Bi as="p" t={step.text} />
+        <StepText t={step.text} />
+        <StepCards version={version} stepTitle={step.title.pt} />
         {step.check && <p className="small muted">✔ <Bi t={step.check} /></p>}
       </div>
     </div>
