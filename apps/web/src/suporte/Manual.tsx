@@ -1,12 +1,12 @@
 import { Component, useMemo, useState, type ReactNode } from "react";
 import {
-  HINT_TEXT, manualBom, manualFiles, manualSteps, masterPlan, netList, partName, partsUpToStep, screwPositions, STANDARD_SIZE, TEST_TEXT, testPlan, wiringOrder,
+  HINT_TEXT, manualBom, manualFiles, manualSteps, masterPlan, netList, partName, partsUpToStep, screwPositions, STANDARD_SIZE, TEST_TEXT, testPlan,
   kindLabel, objectiveReport, opticsAt, PRINT, QA, SAFETY, STATUS, TOOLS, versionName, wireCutList, WIRE_COLOR_NAME, type Bilingual, type ManualStep, type SuporteVersion,
 } from "@simiot/adapter-cad";
 import { ASSETS, NOMINAL_RETRACT, SuporteScene, type Fit, type Layer } from "./Scene.tsx";
 import { DOC_DATE, DOC_REV, Desenhos } from "./Desenhos.tsx";
 import { JIG_TEXT, JIGS } from "./jigs.ts";
-import { BoardMap, ElectricalOrderSheet, StepCards, stepLead, StepText, TestPointText } from "./MontagemEletrica.tsx";
+import { BoardMap, ElectricalOrderSheet, electricalCards, OrderChain, StepCards, stepLead, StepText, TestPointText, wireEndName } from "./MontagemEletrica.tsx";
 import { Bi, LangContext, Tx, useLang, useTx, type DocLang } from "./lang.tsx";
 
 const ALL_LAYERS: Record<Layer, boolean> = { impressa: true, pregoscopio: true, eletronica: true, parafusos: true, lamina: true, fios: true };
@@ -88,7 +88,6 @@ function Doc({ version }: { version: SuporteVersion }) {
   const screws = useMemo(() => screwPositions(version), [version]);
   const lines = useMemo(() => manualBom(version), [version]);
   const tests = useMemo(() => testPlan(version), [version]);
-  const wiring = useMemo(() => wiringOrder(version), [version]);
   const nets = useMemo(() => netList(version), [version]);
   const files = useMemo(() => manualFiles(version), [version]);
   const comma = lang === "pt" || lang === "bi";
@@ -213,8 +212,8 @@ function Doc({ version }: { version: SuporteVersion }) {
       <section className="sheet">
         <h3>4. <Tx pt="Esquemático e ligações" zh="原理图与连接" en="Schematic and wiring" /></h3>
         <figure className="schematic-fig"><img src={`${ASSETS}eletronica/${version}-esquematico.svg`} alt="" /></figure>
-        <h4><Tx pt="Ordem de soldagem na placa" zh="焊接顺序" en="Soldering order on the board" /></h4>
-        <ol className="wiring-list">{wiring.map((w) => <li key={w.pt}><Bi t={w} /></li>)}</ol>
+        <h4><Tx pt="Ordem da parte elétrica (detalhes nos cartões E da seção 5)" zh="电气部分顺序（详见第 5 节 E 卡片）" en="Order of the electrical part (details on the E cards of section 5)" /></h4>
+        <OrderChain items={electricalCards(version)} />
         <h4><Tx pt="Ligações do circuito (referência para placa perfurada)" zh="电路连接（万用板参考）" en="Circuit connections (reference for perforated board)" /></h4>
         <ol className="wiring-list">{nets.map((w) => <li key={w.pt}><Bi t={w} /></li>)}</ol>
         <h4><Tx pt="Lista de corte dos fios" zh="导线下料表" en="Wire cut list" /></h4>
@@ -225,7 +224,7 @@ function Doc({ version }: { version: SuporteVersion }) {
               <tr key={r.id}>
                 <td className="mono">{r.id}</td>
                 <td><span className="swatch" style={{ background: r.colorHex }} /> <Tx pt={WIRE_COLOR_NAME[r.colorHex]?.pt ?? ""} zh={WIRE_COLOR_NAME[r.colorHex]?.zh ?? ""} en={WIRE_COLOR_NAME[r.colorHex]?.en ?? ""} /></td>
-                <td className="mono">{r.from}</td>
+                <td>{tx(wireEndName(r.from).pt, wireEndName(r.from).en, wireEndName(r.from).en)}</td>
                 <td className="mono">{r.pad.replace("ANODO", tx("ANODO", "阳极", "ANODE")).replace("CATODO", tx("CATODO", "阴极", "CATHODE"))}</td>
                 <td className="mono">{r.path}</td>
                 <td className="mono"><b>{r.cut}</b></td>

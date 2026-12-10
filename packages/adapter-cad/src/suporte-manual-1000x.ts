@@ -326,23 +326,23 @@ export function steps1000x(): ManualStep[] {
     },
     {
       old: "Pôr o LED", phase: PHASES.luz,
-      title: ["Pôr o LED no dissipador e o tubo de luz na tampa (HS1, D1, M5, TP1)", "Put the LED on the heatsink and the light tube on the lid (HS1, D1, M5, TP1)"],
+      title: ["Soldar os fios no LED e montá-lo no dissipador e no tubo de luz (D1, HS1, TP1, M5)", "Solder the wires to the LED and mount it on the heatsink and in the light tube (D1, HS1, TP1, M5)"],
       text: [
-        "• Cole o dissipador (HS1) com cola quente (W3) no centro da tampa M3.\n• Passe uma camada fina de pasta térmica (TP1) na parte de baixo da estrela do LED (D1) e assente-a no centro do dissipador, com os dois pads (+ vermelho, − azul) virados para a frente.\n• Ponha o tubo de luz (M5) em volta, com a fenda do pé voltada para o lado da coluna (+y), e cole a base com cola quente.\n• Os 12 furos de ventilação da tampa ficam em volta do dissipador: não os tampe com cola.",
-        "• Glue the heatsink (HS1) with hot glue (W3) to the centre of the lid M3.\n• Spread a thin layer of thermal paste (TP1) on the underside of the LED star (D1) and set it on the centre of the heatsink, with the two pads (+ red, − blue) facing the front.\n• Put the light tube (M5) around it, with the foot slot toward the column (+y), and hot-glue its base.\n• The 12 air holes of the lid lie around the heatsink: do not block them with glue.",
+        "• **Na bancada, antes de montar:** corte F4 (amarelo) e F5 (azul) na medida da lista de corte e descasque 6 mm.\n• Estanhe os dois pads da estrela do LED (D1) e solde **F4 no pad +** e **F5 no pad −**. A estrela de alumínio puxa o calor: ferro a cerca de 350 °C, até 5 segundos por pad.\n• Cole o dissipador (HS1) com cola quente (W3) no centro da tampa M3, **sem tampar os 12 furos de ventilação**.\n• Passe uma camada fina de pasta térmica (TP1) embaixo da estrela, assente-a no centro do dissipador com os pads para a frente e prenda-a com **2 pontos de cola quente na borda, nunca embaixo**.\n• Passe F4 e F5 pela fenda do pé do tubo de luz (M5) e desça o tubo em volta, com a fenda voltada para a coluna (+y); cole a base.\n• As outras pontas de F4 e F5 vão ao driver no passo 6.",
+        "• **On the bench, before mounting:** cut F4 (yellow) and F5 (blue) to the length of the cut list and strip 6 mm.\n• Tin both pads of the LED star (D1) and solder **F4 to the + pad** and **F5 to the − pad**. The aluminium star draws the heat away: iron at about 350 °C, up to 5 seconds per pad.\n• Glue the heatsink (HS1) with hot glue (W3) to the centre of the lid M3, **without blocking the 12 air holes**.\n• Spread a thin layer of thermal paste (TP1) under the star, set it on the centre of the heatsink with the pads to the front and hold it with **2 dots of hot glue on the edge, never underneath**.\n• Run F4 and F5 through the foot slot of the light tube (M5) and lower the tube around it, with the slot toward the column (+y); glue its base.\n• The other ends of F4 and F5 go to the driver in step 6.",
       ],
-      check: ["Dissipador no centro; fenda do tubo para a coluna; furos de ventilação livres.", "Heatsink at the centre; tube slot toward the column; air holes free."],
-      warn: bi("Não ligue o LED sem o dissipador.", "未装散热片不要点亮 LED。", "Do not power the LED without the heatsink."),
-      adds: ["HS1", "D1", "M5"], also: ["M3"], lidDrop: 0, view: "lid", lightOn: false, minutes: 15,
+      check: ["F4 no +, F5 no −; dissipador no centro; fenda do tubo para a coluna; furos de ventilação livres.", "F4 on +, F5 on −; heatsink at the centre; tube slot toward the column; air holes free."],
+      warn: bi("Ferro de soldar quente: apoie-o no suporte. Não ligue o LED sem o dissipador.", "未装散热片不要点亮 LED。", "Hot soldering iron: rest it in its stand. Do not power the LED without the heatsink."),
+      adds: ["HS1", "D1", "M5"], also: ["M3"], lidDrop: 0, view: "lid", lightOn: false, minutes: 25,
     },
     {
       old: "Instalar o conector", phase: PHASES.suporte,
       title: ["Instalar a chave SW1, o conector J1 e o diodo D2 na caixa (M1, SW1, J1, D2)", "Install the switch SW1, the jack J1 and the diode D2 in the box (M1, SW1, J1, D2)"],
       text: [
-        "• Limpe os furos da caixa M1 com uma broca de 3 mm, tire os suportes de impressão e vire a caixa de cabeça para baixo na bancada.\n• Encaixe a chave SW1 no recorte da parede frontal, de fora para dentro, até as travas estalarem.\n• Encaixe o conector J1 no furo da parede direita (atrás do tubo de luz, em y = 32 mm), com os terminais para dentro, e aperte a porca por fora.\n• Solde o ânodo do diodo D2 (lado sem faixa) ao terminal + do J1. O corpo do D2 fica no ar, ao longo de y, com a faixa para o lado livre.\n• Confira que a faixa do D2 está no cátodo, no lado livre.",
-        "• Clean the holes of the box M1 with a 3 mm drill bit, remove the print supports and turn the box upside down on the bench.\n• Snap the switch SW1 into the cut-out of the front wall, from outside to inside, until the tabs click.\n• Fit the jack J1 in the hole of the right wall (behind the light tube, at y = 32 mm), with the terminals inside, and tighten the nut outside.\n• Solder the anode of the diode D2 (the end without the band) to the + lug of J1. D2 stands in the air along y, with the band toward the free end.\n• Check that the band of D2 is on the cathode, at the free end.",
+        "• Limpe os furos da caixa M1 com uma broca de 3 mm, tire os suportes de impressão e vire a caixa de cabeça para baixo na bancada. **De cabeça para baixo, a parede direita fica à sua esquerda.**\n• Encaixe a chave SW1 no recorte da parede frontal, de fora para dentro, até as travas estalarem.\n• Encaixe o conector J1 no furo de 12 mm da parede direita (atrás do tubo de luz, em y = 32 mm), com os terminais para dentro, e aperte a porca por fora.\n• **Descubra o terminal + do J1 com o multímetro** (o que apita com o pino central) e marque-o.\n• Solde o ânodo do diodo D2 (lado sem faixa) ao terminal + do J1. O corpo do D2 fica no ar, ao longo de y, com a **faixa para o lado livre**.",
+        "• Clean the holes of the box M1 with a 3 mm drill bit, remove the print supports and turn the box upside down on the bench. **Upside down, the right wall is on your left.**\n• Snap the switch SW1 into the cut-out of the front wall, from outside to inside, until the tabs click.\n• Fit the jack J1 in the 12 mm hole of the right wall (behind the light tube, at y = 32 mm), with the terminals inside, and tighten the nut outside.\n• **Find the + lug of J1 with the multimeter** (the one that beeps with the centre pin) and mark it.\n• Solder the anode of the diode D2 (the end without the band) to the + lug of J1. D2 stands in the air along y, with the **band toward the free end**.",
       ],
-      check: ["A faixa do D2 está no cátodo (lado livre).", "The band of D2 is on the cathode (free end)."],
+      check: ["Terminal + do J1 marcado; a faixa do D2 no lado livre.", "Lug + of J1 marked; the band of D2 at the free end."],
       warn: bi("Diodo ao contrário bloqueia a corrente: a faixa fica no lado que vai para a chave.", "二极管接反会阻断电流：色环端接向开关。", "A reversed diode blocks the current: the band goes on the side toward the switch."),
       adds: ["M1", "SW1", "J1", "D2"], lidDrop: 60, view: "iso", lightOn: false, minutes: 20,
     },
@@ -358,30 +358,30 @@ export function steps1000x(): ManualStep[] {
     },
     {
       old: "Cortar e soldar", phase: PHASES.ligacao,
-      title: ["Cortar e soldar os cinco fios F1 a F5 (W1, W2)", "Cut and solder the five wires F1 to F5 (W1, W2)"],
+      title: ["Soldar F4 e F5 no driver e os fios F1 a F3 (W1, W2)", "Solder F4 and F5 to the driver and the wires F1 to F3 (W1, W2)"],
       text: [
-        "• Corte os cinco fios pelas medidas da lista de corte e descasque 6 mm de cada ponta.\n• F4 (amarelo) e F5 (azul): passe pela fenda do pé do tubo de luz e solde nos pads + e − da estrela do LED; as outras pontas vão às saídas LED+ e LED− do driver.\n• F1 (vermelho): cátodo do D2 ao terminal 1 da chave SW1.\n• F2 (laranja): terminal 2 da chave à entrada IN+ do driver.\n• F3 (preto): terminal − do J1 à entrada IN− do driver.\n• Proteja as emendas com termorretrátil (W2) e deixe folga nos fios F1 a F3 para a tampa abrir.\n• Confira que nenhum fio toca o dissipador.",
-        "• Cut the five wires to the lengths of the cut list and strip 6 mm from each end.\n• F4 (yellow) and F5 (blue): run them through the foot slot of the light tube and solder them to the pads + and − of the LED star; the other ends go to the outputs LED+ and LED− of the driver.\n• F1 (red): cathode of D2 to terminal 1 of the switch SW1.\n• F2 (orange): terminal 2 of the switch to the input IN+ of the driver.\n• F3 (black): terminal − of J1 to the input IN− of the driver.\n• Protect the joints with heat-shrink (W2) and leave slack in wires F1 to F3 so the lid can open.\n• Check that no wire touches the heatsink.",
+        "• F4 (amarelo), que já está no pad + do LED, vai à saída **LED+** do driver; F5 (azul) vai à **LED−**.\n• Corte F1, F2 e F3 na medida da lista de corte, descasque 6 mm de cada ponta e **passe um termorretrátil (W2) de 1 cm em cada fio antes de soldar**.\n• F1 (vermelho): cátodo do D2 → terminal 1 da chave SW1.\n• F2 (laranja): terminal 2 da chave → entrada **IN+** do driver.\n• F3 (preto): terminal − do J1 → entrada **IN−** do driver.\n• Corra os termorretráteis sobre as emendas e deixe folga em F1 a F3 para a tampa abrir.\n• Confira que nenhum fio toca o dissipador.",
+        "• F4 (yellow), already on the + pad of the LED, goes to the output **LED+** of the driver; F5 (blue) goes to **LED−**.\n• Cut F1, F2 and F3 to the lengths of the cut list, strip 6 mm from each end and **slip a 1 cm heat-shrink (W2) over each wire before soldering**.\n• F1 (red): cathode of D2 → terminal 1 of the switch SW1.\n• F2 (orange): terminal 2 of the switch → input **IN+** of the driver.\n• F3 (black): terminal − of J1 → input **IN−** of the driver.\n• Slide the heat-shrinks over the joints and leave slack in F1 to F3 so the lid can open.\n• Check that no wire touches the heatsink.",
       ],
       check: ["Cada fio na cor e no pad da lista; nenhum fio toca o dissipador.", "Each wire in the colour and on the pad of the list; no wire touches the heatsink."],
-      warn: WARN_HOT_1000X, adds: ["W1", "W2"], lidDrop: 60, view: "lid", lightOn: false, minutes: 30,
+      warn: WARN_HOT_1000X, adds: ["W1", "W2"], lidDrop: 60, view: "lid", lightOn: false, minutes: 25,
     },
     {
       old: "Teste elétrico", phase: PHASES.ligacao,
       title: ["Teste elétrico na bancada, com a tampa aberta", "Electrical test on the bench, with the lid open"],
       text: [
-        "• Ligue a fonte de 12 V ao conector J1 e ligue a chave SW1.\n• Siga o plano de teste da seção 6, ponto por ponto: tensão da fonte, depois do D2, entrada do driver, tensão sobre o LED e corrente do LED na entrada de 10 A.\n• Deixe o LED aceso por 30 minutos e meça a temperatura do dissipador.\n• Se uma leitura sair da faixa, desligue, pare e corrija antes de continuar.",
-        "• Plug the 12 V adapter into the jack J1 and switch SW1 on.\n• Follow the test plan of section 6, point by point: supply voltage, after D2, driver input, voltage across the LED and LED current on the 10 A input.\n• Leave the LED on for 30 minutes and measure the temperature of the heatsink.\n• If a reading is out of range, switch off, stop and fix it before going on.",
+        "• Ligue a fonte de 12 V ao conector J1 e ligue a chave SW1.\n• Siga o plano de teste da seção 6, ponto por ponto: tensão da fonte, depois do D2, entrada do driver, tensão sobre o LED e corrente do LED na entrada de 10 A.\n• A temperatura do dissipador (T6) é medida depois de fechar a tampa, no passo 8.\n• Se uma leitura sair da faixa, desligue, pare e corrija antes de continuar.",
+        "• Plug the 12 V adapter into the jack J1 and switch SW1 on.\n• Follow the test plan of section 6, point by point: supply voltage, after D2, driver input, voltage across the LED and LED current on the 10 A input.\n• The heatsink temperature (T6) is measured after closing the lid, in step 8.\n• If a reading is out of range, switch off, stop and fix it before going on.",
       ],
-      check: ["350 mA no LED e dissipador até 50 °C", "350 mA in the LED and heatsink up to 50 °C"],
+      check: ["T1 a T5 na faixa e 350 mA no LED.", "T1 to T5 in range and 350 mA in the LED."],
       adds: [], also: ["D1"], lidDrop: 60, view: "lid", lightOn: true, minutes: 40,
     },
     {
       old: "Fechar", phase: PHASES.ligacao,
       title: ["Fechar a tampa (H1)", "Close the lid (H1)"],
       text: [
-        "• Confira que nenhum fio está sobre a borda da caixa nem nos furos dos parafusos, e que os fios F1 a F3 têm folga.\n• Suba a tampa até a caixa sem prender nenhum fio.\n• Aperte os 4 parafusos M3 × 10 (H1) nos cantos, em cruz, um pouco de cada vez, sem forçar o plástico.",
-        "• Check that no wire lies over the rim of the box or in the screw holes, and that wires F1 to F3 have slack.\n• Raise the lid to the box without trapping any wire.\n• Tighten the 4 screws M3 × 10 (H1) at the corners, in a cross pattern, a little at a time, without forcing the plastic.",
+        "• Confira que nenhum fio está sobre a borda da caixa nem nos furos dos parafusos, e que os fios F1 a F3 têm folga.\n• Suba a tampa até a caixa sem prender nenhum fio.\n• Aperte os 4 parafusos M3 × 10 (H1) nos cantos, em cruz, um pouco de cada vez, sem forçar o plástico.\n• Deixe o LED aceso por 30 minutos com a tampa fechada e meça a temperatura do dissipador (T6) com o termopar do multímetro por um furo de ventilação da tampa: até 50 °C.",
+        "• Check that no wire lies over the rim of the box or in the screw holes, and that wires F1 to F3 have slack.\n• Raise the lid to the box without trapping any wire.\n• Tighten the 4 screws M3 × 10 (H1) at the corners, in a cross pattern, a little at a time, without forcing the plastic.\n• Leave the LED on for 30 minutes with the lid closed and measure the heatsink temperature (T6) with the thermocouple of the multimeter through an air hole of the lid: up to 50 °C.",
       ],
       adds: ["H1"], lidDrop: 40, view: "lid", lightOn: true, minutes: 10,
     },
@@ -477,8 +477,8 @@ export const pin1000x = pinText;
 /** Order of soldering. */
 export function wiringOrder1000x(): Bilingual[] {
   return [
-    bi("Solde F4 (amarelo) no pad + e F5 (azul) no pad − da estrela do LED, passando pela fenda do pé do tubo de luz.", "把 F4（黄）焊到 LED 基板的 + 焊盘，F5（蓝）焊到 − 焊盘，导线穿过光管底部缺口。", "Solder F4 (yellow) to the + pad and F5 (blue) to the − pad of the LED star, going through the foot slot of the light tube."),
-    bi("Solde o ânodo do D2 (lado sem faixa) direto no terminal + do conector J1.", "把 D2 阳极（无色环端）直接焊到插座 J1 的 + 端子。", "Solder the anode of D2 (the end without the band) straight to the + lug of the jack J1."),
+    bi("Na bancada, antes de montar a estrela no dissipador: solde F4 (amarelo) no pad + e F5 (azul) no pad − da estrela do LED; depois passe os fios pela fenda do pé do tubo de luz.", "把 F4（黄）焊到 LED 基板的 + 焊盘，F5（蓝）焊到 − 焊盘，导线穿过光管底部缺口。", "On the bench, before mounting the star on the heatsink: solder F4 (yellow) to the + pad and F5 (blue) to the − pad of the LED star; then run the wires through the foot slot of the light tube."),
+    bi("Solde o ânodo do D2 (lado sem faixa) no terminal + do J1, o que foi marcado com caneta.", "把 D2 阳极（无色环端）直接焊到插座 J1 的 + 端子。", "Solder the anode of D2 (the end without the band) to the + lug of J1, the one marked with a pen."),
     bi("Solde F1 (vermelho) no cátodo do D2 e no terminal 1 da chave SW1.", "把 F1（红）焊到 D2 阴极和开关 SW1 的端子 1。", "Solder F1 (red) to the cathode of D2 and to terminal 1 of the switch SW1."),
     bi("Solde F2 (laranja) no terminal 2 da chave e na entrada IN+ do driver.", "把 F2（橙）焊到开关端子 2 和驱动 IN+ 输入。", "Solder F2 (orange) to terminal 2 of the switch and to the input IN+ of the driver."),
     bi("Solde F3 (preto) no terminal − do J1 e na entrada IN− do driver.", "把 F3（黑）焊到 J1 的 − 端子和驱动 IN− 输入。", "Solder F3 (black) to the − lug of J1 and to the input IN− of the driver."),
@@ -536,14 +536,15 @@ export function esquematico1000x(): string {
   const line = (x1: number, y1: number, x2: number, y2: number, color: string, label = "") =>
     `<polyline points="${x1},${y1} ${x2},${y2}" fill="none" stroke="${color}" stroke-width="2.4"/>${label ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 5}" text-anchor="middle" font-size="11" fill="${color === "#222222" ? "#222" : color}">${label}</text>` : ""}`;
   const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#222"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Arial, Helvetica, sans-serif">
-<rect width="760" height="270" fill="#fff"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Arial, Helvetica, sans-serif">
+<rect width="760" height="300" fill="#fff"/>
 <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="700">1000x · PS1 12 V → J1 → D2 → SW1 → DR1 (350 mA) → D1 (LED 3 W)</text>
-${box(14, 56, 86, 64, "J1", "conector P4")}
+${box(14, 56, 86, 64, "J1", "conector P4 · jack")}
 ${box(150, 56, 76, 64, "D2", "1N5819")}
-${box(270, 56, 76, 64, "SW1", "chave")}
+${box(270, 56, 76, 64, "SW1", "chave · switch")}
 ${box(400, 40, 150, 120, "DR1", "driver 350 mA")}
 ${box(610, 56, 120, 64, "D1", "LED 3 W + dissipador")}
+<text x="670" y="110" text-anchor="middle" font-size="10" fill="#444">(+ heatsink)</text>${""}
 <text x="14" y="52" font-size="11">+</text><text x="14" y="190" font-size="11">−</text>
 ${line(100, 78, 150, 78, "#d92d20")}
 <text x="125" y="72" text-anchor="middle" font-size="10">A</text>
@@ -560,5 +561,7 @@ ${line(60, 120, 60, 200, wire("F3"))}${line(60, 200, 430, 200, wire("F3"), "F3 (
 ${dot(60, 200)}
 <text x="380" y="236" text-anchor="middle" font-size="11">D2: ânodo soldado direto no terminal + do J1 (sem fio). O ânodo do D2 fica no lado sem faixa.</text>
 <text x="380" y="252" text-anchor="middle" font-size="11">Cores dos fios: F1 vermelho · F2 laranja · F3 preto · F4 amarelo · F5 azul</text>
+<text x="380" y="272" text-anchor="middle" font-size="11" fill="#444">D2: anode soldered straight to the + lug of J1 (no wire). The anode of D2 is the end without the band.</text>
+<text x="380" y="288" text-anchor="middle" font-size="11" fill="#444">Wire colours: F1 red · F2 orange · F3 black · F4 yellow · F5 blue</text>
 </svg>`;
 }

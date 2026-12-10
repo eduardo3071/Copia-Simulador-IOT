@@ -384,6 +384,9 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .part-card .cut-rows li { margin: 2px 0; }
 .part-card .swatch, .cut-rows .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid #555; vertical-align: middle; }
 .board-map.board-v1 { max-width: 560px; }
+.board-map.wiring-map-1000x { max-width: 600px; }
+.order-chain { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 4px 0 10px; font-size: 12px; }
+.order-chain li { white-space: nowrap; }
 .solder-guide .joints { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .solder-guide .joint { margin: 0; padding: 6px; border-radius: 6px; border: 1px solid #d6dbe3; font-size: 12px; }
 .solder-guide .joint.ok { border-left: 4px solid #2e9e4f; background: #f1faf2; }
@@ -397,6 +400,9 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
   .manual-doc .part-drawing { max-height: 26mm; }
   .manual-doc .board-map { max-width: none; width: 100%; }
   .manual-doc .board-map.board-v1 { max-width: 175mm; }
+  .manual-doc .board-map.wiring-map-1000x { width: 122mm; max-width: 122mm; }
+  .manual-doc .order-chain { font-size: 9.5px; }
+  .manual-doc h3, .manual-doc h4 { break-after: avoid; page-break-after: avoid; }
   .manual-doc .sheet.electrical-order, .manual-doc .sheet.solder-guide { break-after: page; }
   .manual-doc .sheet.step.has-cards { break-inside: auto; grid-template-columns: 0.9fr 1fr; }
   .manual-doc .sheet.step.has-cards > .step-phase, .manual-doc .sheet.step.has-cards > h3 { grid-column: 1 / -1; }
@@ -410,6 +416,7 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
   .manual-doc .sheet.step.has-cards .part-drawing { max-height: 20mm; }
   .manual-doc .sheet.step.has-cards .part-card .warn-note, .manual-doc .sheet.step.has-cards .part-card .check-note { font-size: 8.2px; margin: 1mm 0; padding: 0.8mm 1.6mm; }
   .manual-doc .sheet.step.has-cards .mini { display: none; }
+  .manual-doc .sheet.step.has-cards .part-card .cut-rows { font-size: 8.4px; }
   .manual-doc .solder-guide .joint { font-size: 10px; }
 }
 .order-table td { vertical-align: top; }

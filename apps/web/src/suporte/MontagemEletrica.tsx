@@ -8,11 +8,11 @@ import { Fragment, type ReactNode } from "react";
 import { manualSteps, PCB, WIRE_COLOR_NAME, wireCutList, type Bilingual, type SuporteVersion } from "@simiot/adapter-cad";
 import { useLang } from "./lang.tsx";
 
-interface L {
+export interface L {
   pt: string;
   en: string;
 }
-type Drawing = "resistor" | "diode" | "capacitor" | "lm317" | "check" | "battery" | "led" | "ledPads" | "switch" | "jack" | "pot" | "switchWires" | "jackWires" | "potWires" | "meter";
+export type Drawing = "resistor" | "diode" | "capacitor" | "lm317" | "check" | "battery" | "led" | "ledPads" | "switch" | "jack" | "pot" | "switchWires" | "jackWires" | "potWires" | "meter";
 
 export interface PartCard {
   ref: string;
@@ -246,7 +246,7 @@ export function stepLead(version: SuporteVersion, title: string): Bilingual | nu
   return { pt: hit[1].pt, zh: hit[1].en, en: hit[1].en };
 }
 
-function useL() {
+export function useL() {
   const lang = useLang();
   return (t: L | Bilingual) => (lang === "en" || lang === "zh" ? t.en : t.pt);
 }
@@ -284,12 +284,12 @@ export function StepText({ t }: { t: Bilingual }) {
 
 /* ---------- drawings ---------- */
 
-const INK = "#1f2733";
-const COPPER = "#c98a2b";
+export const INK = "#1f2733";
+export const COPPER = "#c98a2b";
 function Legs({ x1, x2, y = 44, to = 70 }: { x1: number; x2: number; y?: number; to?: number }) {
   return <path d={`M${x1} ${y} V${to} M${x2} ${y} V${to}`} stroke="#8d949e" strokeWidth={2.4} fill="none" />;
 }
-function Pad({ x, y, label, square = false }: { x: number; y: number; label?: string; square?: boolean }) {
+export function Pad({ x, y, label, square = false }: { x: number; y: number; label?: string; square?: boolean }) {
   return (
     <g>
       {square ? <rect x={x - 6} y={y - 6} width={12} height={12} fill={COPPER} /> : <circle cx={x} cy={y} r={6} fill={COPPER} />}
@@ -298,19 +298,19 @@ function Pad({ x, y, label, square = false }: { x: number; y: number; label?: st
     </g>
   );
 }
-function Note({ x, y, children, anchor = "middle", color = INK, bold = false }: { x: number; y: number; children: ReactNode; anchor?: "start" | "middle" | "end"; color?: string; bold?: boolean }) {
+export function Note({ x, y, children, anchor = "middle", color = INK, bold = false }: { x: number; y: number; children: ReactNode; anchor?: "start" | "middle" | "end"; color?: string; bold?: boolean }) {
   return <text x={x} y={y} fontSize={10} textAnchor={anchor} fill={color} fontWeight={bold ? 700 : 400}>{children}</text>;
 }
-function Wire({ d, color }: { d: string; color: string }) {
+export function Wire({ d, color }: { d: string; color: string }) {
   return <path d={d} stroke={color} strokeWidth={3.2} fill="none" strokeLinecap="round" />;
 }
-function Arrow({ x1, y1, x2, y2, color = "#d9362b" }: { x1: number; y1: number; x2: number; y2: number; color?: string }) {
+export function Arrow({ x1, y1, x2, y2, color = "#d9362b" }: { x1: number; y1: number; x2: number; y2: number; color?: string }) {
   const a = Math.atan2(y2 - y1, x2 - x1);
   const h = (s: number) => `${x2 - 7 * Math.cos(a + s)} ${y2 - 7 * Math.sin(a + s)}`;
   return <path d={`M${x1} ${y1} L${x2} ${y2} M${h(0.5)} L${x2} ${y2} L${h(-0.5)}`} stroke={color} strokeWidth={1.8} fill="none" />;
 }
 
-function PartDrawing({ kind }: { kind: Drawing }) {
+export function PartDrawing({ kind }: { kind: Drawing }) {
   const l = useL();
   const svg = (children: ReactNode) => <svg className="part-drawing" viewBox="0 0 200 110" role="img">{children}</svg>;
   switch (kind) {
@@ -676,6 +676,20 @@ export function TestPointText({ version, index }: { version: SuporteVersion; ind
   );
 }
 
+/** The chronological order of the electrical parts in one line of badges (section 4 points to the cards of section 5). */
+export function OrderChain({ items }: { items: { label: string; name: L; stepN: number }[] }) {
+  const l = useL();
+  return (
+    <ol className="order-chain">
+      {items.map((c) => (
+        <li key={c.label}>
+          <span className="order-badge">{c.label}</span> {l(c.name).split(" · ")[0]} <span className="muted">({l({ pt: "passo", en: "step" })} {c.stepN})</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /* ---------- sheets ---------- */
 
 /** Section 5: the board map and the chronological order of every electrical part (E1, E2…). */
@@ -725,6 +739,18 @@ export function ElectricalOrderSheet({ version }: { version: SuporteVersion }) {
   );
 }
 
+/** The free end of a wire of the cut list in the words of the cards (the cut list uses the pin names of the simulator). */
+export function wireEndName(from: string): L {
+  const map: Record<string, L> = {
+    "SW1 1.l": { pt: "terminal 1 do SW1", en: "SW1 terminal 1" }, "SW1 2.l": { pt: "terminal 2 do SW1", en: "SW1 terminal 2" },
+    "RV1 GND": { pt: "terminal 1 do RV1", en: "RV1 terminal 1" }, "RV1 SIG": { pt: "terminal 2 do RV1 (cursor)", en: "RV1 terminal 2 (wiper)" }, "RV1 VCC": { pt: "terminal 3 do RV1", en: "RV1 terminal 3" },
+    "J1 +": { pt: "terminal + do J1", en: "J1 terminal +" }, "J1 -": { pt: "terminal − do J1", en: "J1 terminal −" },
+    "D1 A": { pt: "perna longa do LED", en: "LED long leg" }, "D1 C": { pt: "perna curta do LED", en: "LED short leg" },
+    "BT1 +": { pt: "clipe +", en: "clip +" }, "BT1 -": { pt: "clipe −", en: "clip −" },
+  };
+  return map[from] ?? { pt: from, en: from };
+}
+
 /** The part cards of one assembly step. */
 export function StepCards({ version, stepTitle }: { version: SuporteVersion; stepTitle: string }) {
   const l = useL();
@@ -733,17 +759,7 @@ export function StepCards({ version, stepTitle }: { version: SuporteVersion; ste
   if (!cards.length) return null;
   const cut = wireCutList(version);
   const colour = (hex: string) => (lang === "en" || lang === "zh" ? WIRE_COLOR_NAME[hex]?.en : WIRE_COLOR_NAME[hex]?.pt) ?? hex;
-  // the free end of each wire in the words of the cards (the cut list uses the pin names of the simulator)
-  const end = (from: string) => {
-    const map: Record<string, L> = {
-      "SW1 1.l": { pt: "terminal 1 do SW1", en: "SW1 terminal 1" }, "SW1 2.l": { pt: "terminal 2 do SW1", en: "SW1 terminal 2" },
-      "RV1 GND": { pt: "terminal 1 do RV1", en: "RV1 terminal 1" }, "RV1 SIG": { pt: "terminal 2 do RV1 (cursor)", en: "RV1 terminal 2 (wiper)" }, "RV1 VCC": { pt: "terminal 3 do RV1", en: "RV1 terminal 3" },
-      "J1 +": { pt: "terminal + do J1", en: "J1 terminal +" }, "J1 -": { pt: "terminal − do J1", en: "J1 terminal −" },
-      "D1 A": { pt: "perna longa do LED", en: "LED long leg" }, "D1 C": { pt: "perna curta do LED", en: "LED short leg" },
-      "BT1 +": { pt: "clipe +", en: "clip +" }, "BT1 -": { pt: "clipe −", en: "clip −" },
-    };
-    return map[from] ? l(map[from]!) : from;
-  };
+  const end = (from: string) => l(wireEndName(from));
   return (
     <div className="part-cards">
       {cards.map((c) => {

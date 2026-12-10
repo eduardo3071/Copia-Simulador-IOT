@@ -2,11 +2,13 @@ import { useMemo, useState } from "react";
 import {
   bom1000x, calibration1000x, CODE_1000X, componentes1000x, derived1000x, files1000x, kindLabel, layoutEconomica1000x, masterPlan1000x, measuresToTake1000x,
   NAME_1000X, netList1000x, objectiveReport, partsUpToStep1000x, PRINT_1000X, QA_1000X, SAFETY_1000X, screwPositions1000x, STATUS_1000X, steps1000x,
-  TOOLS_1000X, testPlan1000x, wireCutList1000x, wiringOrder1000x, WIRE_COLOR_NAME, type Bilingual, type Evidence1000, type ManualStep,
+  pin1000x, TOOLS_1000X, testPlan1000x, wireCutList1000x, WIRE_COLOR_NAME, type Bilingual, type Evidence1000, type ManualStep,
 } from "@simiot/adapter-cad";
 import { ASSETS, econRetract, SuporteScene, type Fit, type Layer } from "./Scene.tsx";
 import { DOC_DATE, DOC_REV } from "./Desenhos.tsx";
 import { Bi, LangContext, Tx, useLang, useTx, type DocLang } from "./lang.tsx";
+import { StepText } from "./MontagemEletrica.tsx";
+import { ElectricalOrderSheet1000x, OrderChain1000x, StepCards1000x, stepLead1000x, TestPointText1000x, WiringMap1000x } from "./MontagemEletrica1000x.tsx";
 
 const ALL_LAYERS: Record<Layer, boolean> = { impressa: true, pregoscopio: true, eletronica: true, parafusos: true, lamina: true, fios: true };
 const T = (pt: string, zh: string, en: string): Bilingual => ({ pt, zh, en });
@@ -97,7 +99,6 @@ function Doc() {
   const items = useMemo(() => componentes1000x(), []);
   const cut = useMemo(() => wireCutList1000x(), []);
   const tests = useMemo(() => testPlan1000x(), []);
-  const wiring = useMemo(() => wiringOrder1000x(), []);
   const nets = useMemo(() => netList1000x(), []);
   const files = useMemo(() => files1000x(), []);
   const layout = useMemo(() => layoutEconomica1000x(), []);
@@ -252,8 +253,8 @@ function Doc() {
       <section className="sheet">
         <h3>4. <Tx pt="Esquemático e ligações" zh="原理图与连接" en="Schematic and wiring" /></h3>
         <figure className="schematic-fig"><img src={`${ASSETS}eletronica/v2-1000x-esquematico.svg`} alt="" /></figure>
-        <h4><Tx pt="Ordem de soldagem" zh="焊接顺序" en="Soldering order" /></h4>
-        <ol className="wiring-list">{wiring.map((w) => <li key={w.pt}><Bi t={w} /></li>)}</ol>
+        <h4><Tx pt="Ordem da parte elétrica (detalhes nos cartões E da seção 5)" zh="电气部分顺序（详见第 5 节 E 卡片）" en="Order of the electrical part (details on the E cards of section 5)" /></h4>
+        <OrderChain1000x />
         <h4><Tx pt="Ligações do circuito" zh="电路连接" en="Circuit connections" /></h4>
         <ol className="wiring-list">{nets.map((w) => <li key={w.pt}><Bi t={w} /></li>)}</ol>
         <h4><Tx pt="Lista de corte dos fios" zh="导线下料表" en="Wire cut list" /></h4>
@@ -264,8 +265,8 @@ function Doc() {
               <tr key={r.id}>
                 <td className="mono">{r.id}</td>
                 <td><span className="swatch" style={{ background: r.colorHex }} /> <Tx pt={WIRE_COLOR_NAME[r.colorHex]?.pt ?? ""} zh={WIRE_COLOR_NAME[r.colorHex]?.zh ?? ""} en={WIRE_COLOR_NAME[r.colorHex]?.en ?? ""} /></td>
-                <td className="mono">{r.from}</td>
-                <td className="mono">{r.to}</td>
+                <td><Bi t={pin1000x(r.from.replace(" ", ":"))} /></td>
+                <td><Bi t={pin1000x(r.to.replace(" ", ":"))} /></td>
                 <td className="mono">{r.path}</td>
                 <td className="mono"><b>{r.cut}</b></td>
               </tr>
@@ -276,17 +277,20 @@ function Doc() {
         <p className="small muted"><Bi t={T("Não há placa de circuito impresso nesta versão: o driver vem pronto e a placa ilhada só serve de apoio. Se você usar dois módulos em vez de um (um step-down e um módulo de corrente constante de 2,8 a 6 V), ligue o step-down entre a chave e o módulo, ajustado para cerca de 5 V.", "本版本没有定制电路板：驱动为成品模块，万用板仅作支撑。如改用两个模块（降压模块加 2.8~6 V 恒流模块），请将降压模块接在开关和恒流模块之间，调到约 5 V。", "There is no custom circuit board in this version: the driver comes ready-made and the perforated board is only a carrier. If you use two modules instead of one (a step-down and a 2.8 to 6 V constant-current module), put the step-down between the switch and the module, set to about 5 V.")} /></p>
       </section>
 
+      <ElectricalOrderSheet1000x />
+
       <div className="steps">
         {steps.map((s) => (
-          <section className="sheet step" key={s.n}>
+          <section className={`sheet step${stepLead1000x(s.title.pt) ? " has-cards" : ""}`} key={s.n}>
             {s.phase && <p className="step-phase"><Bi t={s.phase} /></p>}
             <h3><span className="step-n">{s.n}</span> <Bi t={s.title} /> <span className="step-min">{s.minutes} min</span></h3>
             <figure className="step-fig">
               <img src={stepImage1000x(s.n)} alt="" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
             </figure>
-            <Bi as="p" t={s.text} />
+            <StepText t={stepLead1000x(s.title.pt) ?? s.text} />
             {s.warn && <p className="warn-note"><b>⚠ </b><Bi t={s.warn} /></p>}
             {s.check && <p className="check-note"><b>✔ </b><Bi t={s.check} /></p>}
+            <StepCards1000x stepTitle={s.title.pt} />
             {s.adds.length > 0 && (
               <table className="data mini">
                 <thead><tr><th>ID</th><th><Tx pt="Peça neste passo" zh="本步零件" en="Part in this step" /></th><th><Tx pt="Qtd" zh="数量" en="Qty" /></th></tr></thead>
@@ -301,11 +305,12 @@ function Doc() {
         <h3>6. <Tx pt="Teste elétrico" zh="电气测试" en="Electrical test" /></h3>
         <p className="small"><Bi t={T("Alimentação: fonte de 12 V, LED branco frio de 3 W a 350 mA. Meça nesta ordem, com a tampa aberta.", "供电：12 V 电源，3 W 冷白 LED，350 mA。盖板打开，按顺序测量。", "Supply: the 12 V adapter, 3 W cool-white LED at 350 mA. Measure in this order, with the lid open.")} /></p>
         <table className="data">
-          <thead><tr><th><Tx pt="Ponto de medição" zh="测量点" en="Measuring point" /></th><th><Tx pt="Esperado" zh="期望值" en="Expected" /></th><th><Tx pt="Faixa" zh="范围" en="Range" /></th><th><Tx pt="Se estiver fora" zh="超出范围时" en="If out of range" /></th><th><Tx pt="Medido" zh="实测" en="Measured" /></th></tr></thead>
+          <thead><tr><th><Tx pt="Ponto de medição" zh="测量点" en="Measuring point" /></th><th><Tx pt="Onde medir (mapa)" zh="测量位置（图）" en="Where to measure (map)" /></th><th><Tx pt="Esperado" zh="期望值" en="Expected" /></th><th><Tx pt="Faixa" zh="范围" en="Range" /></th><th><Tx pt="Se estiver fora" zh="超出范围时" en="If out of range" /></th><th><Tx pt="Medido" zh="实测" en="Measured" /></th></tr></thead>
           <tbody>
-            {tests.map((r) => (
+            {tests.map((r, i) => (
               <tr key={r.point.pt}>
                 <td><Bi t={r.point} /></td>
+                <td className="small"><TestPointText1000x index={i} /></td>
                 <td className="mono">{comma ? r.expected : r.expected.replace(/(\d),(\d)/g, "$1.$2")}</td>
                 <td className="mono">{comma ? r.range : r.range.replace(/(\d),(\d)/g, "$1.$2").replace(" a ", " to ")}</td>
                 <td className="small"><Bi t={r.hint} /></td>
@@ -314,6 +319,10 @@ function Doc() {
             ))}
           </tbody>
         </table>
+        <div className="test-map">
+          <h4><Tx pt="Pontos de medição T1 a T6" zh="测量点 T1~T6" en="Measuring points T1 to T6" /></h4>
+          <WiringMap1000x mode="test" />
+        </div>
         <p className="small muted"><Bi t={T("As faixas de tensão do LED, de corrente e a temperatura limite são valores de projeto, não de norma. Se uma leitura sair da faixa, pare e corrija antes de fechar a caixa.", "LED 电压、电流范围和温度上限为设计值，非标准值。如读数超出范围，请停止并排除故障后再关盖。", "The ranges of the LED voltage and current and the temperature limit are design values, not standard ones. If a reading is out of range, stop and fix it before closing the box.")} /></p>
       </section>
 
@@ -370,8 +379,9 @@ export function StepViewer1000x({ start, onStep }: { start: number; onStep?(n: n
       </div>
       <div className="step-text">
         <h4><span className="step-n">{n}</span> / {steps.length} <Bi t={step.title} /></h4>
-        <Bi as="p" t={step.text} />
+        <StepText t={stepLead1000x(step.title.pt) ?? step.text} />
         {step.check && <p className="small muted">✔ <Bi t={step.check} /></p>}
+        <StepCards1000x stepTitle={step.title.pt} />
       </div>
     </div>
   );

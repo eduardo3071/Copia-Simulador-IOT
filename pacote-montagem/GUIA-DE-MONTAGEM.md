@@ -197,7 +197,7 @@ A ordem é a do manual de construção (os mesmos passos, com as imagens e o det
 6. Registrar os ajustes em `holder.ts` e regenerar com `npx tsx scripts/build-suporte.ts`.
 
 ## 10. Versão 1000x econômica (só v2)
-Mesma caixa, coluna e fonte da v2, com as peças a mais para a objetiva de imersão. O manual próprio (`MANUAL-v2-1000x-pt.pdf`) traz os 11 passos com imagens; aqui estão as diferenças e a ordem. Os números marcados "suposto" em `packages/adapter-cad/src/suporte-1000x.ts` vêm de anúncios e precisam ser medidos nas peças compradas.
+Mesma caixa, coluna e fonte da v2, com as peças a mais para a objetiva de imersão. O manual próprio (`MANUAL-v2-1000x-pt.pdf`) traz os 11 passos com imagens, os cartões E1 a E11 de cada peça elétrica e o mapa de ligação com os pontos de teste T1 a T6; aqui estão as diferenças e a ordem. Os números marcados "suposto" em `packages/adapter-cad/src/suporte-1000x.ts` vêm de anúncios e precisam ser medidos nas peças compradas.
 
 ### O que muda em relação à v2 de 400x
 | Item | 400x (v2) | 1000x |
@@ -240,16 +240,16 @@ PLA, camada de 0,2 mm, 3 perímetros, enchimento de 20 a 30 %. **Mesa com mais d
 2. Aparafuse a placa nos 4 suportes de 6 mm da tampa M3 com 4 parafusos M3 × 8 (H3), atrás do círculo central onde ficará o tubo de luz. O driver não pode encostar nesse círculo.
 
 **Fase 2: componentes de iluminação**
-3. Cole o dissipador HS1 com cola quente no centro da tampa. Passe pasta térmica (TP1) na parte de baixo da estrela do LED e assente-a no dissipador, com os pads para a frente. Ponha o tubo de luz M5 em volta, com a fenda do pé voltada para a coluna, e cole a base. Não tape os 12 furos de ventilação. **Nunca ligue o LED sem o dissipador.**
+3. **Primeiro os fios, na bancada:** corte F4 e F5, estanhe os pads da estrela do LED e solde F4 (amarelo) no + e F5 (azul) no − (ferro a cerca de 350 °C, até 5 s por pad). Depois cole o dissipador HS1 no centro da tampa, passe uma camada fina de pasta térmica (TP1) embaixo da estrela, assente-a no dissipador com os pads para a frente e prenda-a com 2 pontos de cola quente na borda (nunca embaixo). Passe F4 e F5 pela fenda do pé do tubo de luz M5, desça o tubo em volta com a fenda voltada para a coluna e cole a base. Não tape os 12 furos de ventilação. **Nunca ligue o LED sem o dissipador.**
 
 **Fase 3: suporte (a caixa)**
-4. Limpe os furos da caixa M1 com uma broca de 3 mm, tire os suportes de impressão e vire a caixa de cabeça para baixo. Encaixe a chave SW1 e o conector J1 (parede direita, atrás do tubo de luz, y = 32 mm, porca por fora) e solde o ânodo do diodo D2 (lado sem faixa) ao terminal + do J1, com o corpo do D2 no ar e a faixa para o lado livre.
+4. Limpe os furos da caixa M1 com uma broca de 3 mm, tire os suportes de impressão e vire a caixa de cabeça para baixo. De cabeça para baixo, a parede direita fica à sua esquerda. Encaixe a chave SW1 e o conector J1 (furo de 12 mm na parede direita, atrás do tubo de luz, y = 32 mm, porca por fora). Descubra o terminal + do J1 com o multímetro (o que apita com o pino central) e marque-o. Passe 1 cm de termorretrátil na perna do ânodo do D2 (lado sem faixa), solde-a no terminal + e deixe o corpo do D2 no ar, com a faixa na ponta livre.
 5. Ainda com a caixa de cabeça para baixo, cole o difusor M4 no encaixe do teto, por dentro, com um cordão de cola quente (W3) na borda, sem cobrir a janela.
 
 **Fase 4: ligação, teste e fechamento**
-6. Corte os 5 fios, descasque 6 mm de cada ponta e solde F1 a F5 como na tabela acima, protegendo as emendas com termorretrátil (W2). Deixe folga nos fios F1 a F3. Nenhum fio pode tocar o dissipador.
-7. Teste na bancada, com a tampa aberta (tabela abaixo). Deixe o LED aceso por 30 minutos e meça o dissipador.
-8. Feche a tampa com 4 parafusos M3 × 10, em cruz, deixando folga nos fios F1 a F3.
+6. Solde as outras pontas de F4 e F5 nas saídas LED+ e LED− do driver. Corte F1 a F3, descasque 6 mm de cada ponta, passe o termorretrátil (W2) antes de soldar e ligue-os como na tabela acima. Deixe folga nos fios F1 a F3. Nenhum fio pode tocar o dissipador.
+7. Teste na bancada, com a tampa aberta: as cinco primeiras linhas da tabela abaixo.
+8. Feche a tampa com 4 parafusos M3 × 10, em cruz, deixando folga nos fios F1 a F3. Deixe o LED aceso por 30 minutos e meça o dissipador por um furo de ventilação da tampa (última linha da tabela).
 9. Com a tampa fechada, entre com a roda AP1 de lado pela fenda da parede direita, até o furo central cair no pino do tubo de luz. Cada um dos 5 furos deve parar no eixo da janela, e a borda deve sair cerca de 13 mm da caixa.
 
 **Fase 5: posicionar o pregoscópio**
