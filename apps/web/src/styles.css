@@ -379,12 +379,38 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .order-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #ff8a1f; color: #1f2733; font-weight: 700; font-size: 11px; }
 .board-map { width: 100%; max-width: 760px; display: block; margin: 6px auto 10px; }
 .manual-doc .sheet.step .part-cards { grid-column: 1 / -1; }
+.part-card-head .tick { margin-left: auto; font-size: 16px; color: #4b5666; }
+.part-card .cut-rows { margin: 2px 0 6px; padding-left: 0; list-style: none; font-size: 11px; }
+.part-card .cut-rows li { margin: 2px 0; }
+.part-card .swatch, .cut-rows .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid #555; vertical-align: middle; }
+.board-map.board-v1 { max-width: 560px; }
+.solder-guide .joints { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.solder-guide .joint { margin: 0; padding: 6px; border-radius: 6px; border: 1px solid #d6dbe3; font-size: 12px; }
+.solder-guide .joint.ok { border-left: 4px solid #2e9e4f; background: #f1faf2; }
+.solder-guide .joint.bad { border-left: 4px solid #d9362b; background: #fff4f3; }
+.joint-drawing { width: 100%; max-height: 110px; display: block; }
+.solder-steps li { margin: 3px 0; }
 @media print {
   .manual-doc .part-cards { grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0; }
   .manual-doc .part-card { font-size: 9.5px; padding: 2mm 3mm; }
   .manual-doc .part-card .warn-note, .manual-doc .part-card .check-note { font-size: 9px; padding: 1mm 2mm; }
   .manual-doc .part-drawing { max-height: 26mm; }
-  .manual-doc .board-map { max-width: 175mm; }
+  .manual-doc .board-map { max-width: none; width: 100%; }
+  .manual-doc .board-map.board-v1 { max-width: 175mm; }
+  .manual-doc .sheet.electrical-order, .manual-doc .sheet.solder-guide { break-after: page; }
+  .manual-doc .sheet.step.has-cards { break-inside: auto; grid-template-columns: 0.9fr 1fr; }
+  .manual-doc .sheet.step.has-cards > .step-phase, .manual-doc .sheet.step.has-cards > h3 { grid-column: 1 / -1; }
+  .manual-doc .sheet.step.has-cards > .step-fig { grid-column: 1; grid-row: span 3; }
+  .manual-doc .sheet.step.has-cards > .step-text, .manual-doc .sheet.step.has-cards > .warn-note, .manual-doc .sheet.step.has-cards > .check-note { grid-column: 2; margin: 0; }
+  .manual-doc .sheet.step.has-cards .step-fig img { max-height: 54mm; }
+  .manual-doc .sheet.step.has-cards .part-cards { grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(4)) { grid-template-columns: repeat(5, 1fr); }
+  .manual-doc .test-map { break-inside: avoid; break-before: page; }
+  .manual-doc .sheet.step.has-cards .part-card { font-size: 8.6px; padding: 1.6mm 2.2mm; }
+  .manual-doc .sheet.step.has-cards .part-drawing { max-height: 20mm; }
+  .manual-doc .sheet.step.has-cards .part-card .warn-note, .manual-doc .sheet.step.has-cards .part-card .check-note { font-size: 8.2px; margin: 1mm 0; padding: 0.8mm 1.6mm; }
+  .manual-doc .sheet.step.has-cards .mini { display: none; }
+  .manual-doc .solder-guide .joint { font-size: 10px; }
 }
 .order-table td { vertical-align: top; }
 .manual-doc .step-min { float: right; font-size: 12px; font-weight: 400; color: #4b5666; }

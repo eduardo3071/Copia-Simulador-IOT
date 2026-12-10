@@ -6,7 +6,7 @@ import {
 import { ASSETS, NOMINAL_RETRACT, SuporteScene, type Fit, type Layer } from "./Scene.tsx";
 import { DOC_DATE, DOC_REV, Desenhos } from "./Desenhos.tsx";
 import { JIG_TEXT, JIGS } from "./jigs.ts";
-import { ElectricalOrderSheet, StepCards, StepText } from "./MontagemEletrica.tsx";
+import { BoardMap, ElectricalOrderSheet, StepCards, stepLead, StepText, TestPointText } from "./MontagemEletrica.tsx";
 import { Bi, LangContext, Tx, useLang, useTx, type DocLang } from "./lang.tsx";
 
 const ALL_LAYERS: Record<Layer, boolean> = { impressa: true, pregoscopio: true, eletronica: true, parafusos: true, lamina: true, fios: true };
@@ -248,13 +248,13 @@ function Doc({ version }: { version: SuporteVersion }) {
 
       <div className="steps">
         {steps.map((s) => (
-          <section className="sheet step" key={s.n}>
+          <section className={`sheet step${stepLead(version, s.title.pt) ? " has-cards" : ""}`} key={s.n}>
             {s.phase && <p className="step-phase"><Bi t={s.phase} /></p>}
             <h3><span className="step-n">{s.n}</span> <Bi t={s.title} /> <span className="step-min">{s.minutes} min</span></h3>
             <figure className="step-fig">
               <img src={stepImage(version, s.n)} alt="" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
             </figure>
-            <StepText t={s.text} />
+            <StepText t={stepLead(version, s.title.pt) ?? s.text} />
             {s.warn && <p className="warn-note"><b>⚠ </b><Bi t={s.warn} /></p>}
             {s.check && <p className="check-note"><b>✔ </b><Bi t={s.check} /></p>}
             <StepCards version={version} stepTitle={s.title.pt} />
@@ -272,11 +272,12 @@ function Doc({ version }: { version: SuporteVersion }) {
         <h3>6. <Tx pt="Teste elétrico" zh="电气测试" en="Electrical test" /></h3>
         <p className="small"><Bi t={T(`Alimentação: ${version === "v1" ? "pilha nova de 9 V" : "fonte de 12 V"}, LED branco de 3,1 V. Meça nesta ordem.`, `供电：${version === "v1" ? "新的 9 V 电池" : "12 V 电源"}，白光 LED 3.1 V。按顺序测量。`, `Supply: ${version === "v1" ? "a new 9 V battery" : "the 12 V adapter"}, white LED of 3.1 V. Measure in this order.`)} /></p>
         <table className="data">
-          <thead><tr><th><Tx pt="Ponto de medição" zh="测量点" en="Measuring point" /></th><th><Tx pt="Esperado" zh="期望值" en="Expected" /></th><th><Tx pt="Faixa" zh="范围" en="Range" /></th><th><Tx pt="Se estiver fora" zh="超出范围时" en="If out of range" /></th><th><Tx pt="Medido" zh="实测" en="Measured" /></th></tr></thead>
+          <thead><tr><th><Tx pt="Ponto de medição" zh="测量点" en="Measuring point" /></th><th><Tx pt="Onde medir (mapa)" zh="测量位置（图）" en="Where to measure (map)" /></th><th><Tx pt="Esperado" zh="期望值" en="Expected" /></th><th><Tx pt="Faixa" zh="范围" en="Range" /></th><th><Tx pt="Se estiver fora" zh="超出范围时" en="If out of range" /></th><th><Tx pt="Medido" zh="实测" en="Measured" /></th></tr></thead>
           <tbody>
-            {tests.map((r) => (
+            {tests.map((r, i) => (
               <tr key={r.point}>
                 <td><Bi t={TEST_TEXT[r.point] ?? T(r.point, r.point, r.point)} /></td>
+                <td className="small"><TestPointText version={version} index={i} /></td>
                 <td className="mono">{comma ? r.expected : r.expected.replace(",", ".")}</td>
                 <td className="mono">{mm(Number(r.low.toFixed(1)))} {tx("a", "至", "to").replace(" / ", "/")} {mm(Number(r.high.toFixed(1)))} {r.unit}</td>
                 <td className="small"><Bi t={HINT_TEXT[r.hint] ?? T(r.hint, r.hint, r.hint)} /></td>
@@ -285,6 +286,10 @@ function Doc({ version }: { version: SuporteVersion }) {
             ))}
           </tbody>
         </table>
+        <div className="test-map">
+          <h4><Tx pt="Pontos de medição T1, T2… na placa" zh="测量点 T1、T2…" en="Measuring points T1, T2… on the board" /></h4>
+          <BoardMap version={version} mode="test" />
+        </div>
         <p className="small muted"><Bi t={T("Se uma leitura sair da faixa, pare e corrija antes de fechar a caixa.", "如读数超出范围，请停止并排除故障后再关盖。", "If a reading is out of range, stop and fix it before closing the box.")} /></p>
       </section>
 
@@ -381,7 +386,7 @@ export function StepViewer({ version, start, onStep }: { version: SuporteVersion
       <div className="step-text">
         {step.phase && <p className="small muted"><Bi t={step.phase} /></p>}
         <h4><span className="step-n">{n}</span> / {steps.length} <Bi t={step.title} /></h4>
-        <StepText t={step.text} />
+        <StepText t={stepLead(version, step.title.pt) ?? step.text} />
         <StepCards version={version} stepTitle={step.title.pt} />
         {step.check && <p className="small muted">✔ <Bi t={step.check} /></p>}
       </div>
