@@ -370,11 +370,15 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .step-text .rich-line { display: block; }
 .manual-doc .step-text strong, .step-viewer .step-text strong, .part-card strong { color: #9a1c1c; }
 .part-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
-.part-card { border: 1px solid #d6dbe3; border-left: 4px solid #ff8a1f; border-radius: 6px; padding: 8px 10px; background: #fffdf8; break-inside: avoid; page-break-inside: avoid; font-size: 12px; }
+.part-card { border: 1px solid #d6dbe3; border-left: 4px solid #ff8a1f; border-radius: 6px; padding: 8px 10px; background: #fffdf8; color: #1f2530; break-inside: avoid; page-break-inside: avoid; font-size: 12px; }
+.part-card h4, .part-card-head { color: #1f2530; }
+.part-card li::marker { color: #5b6473; }
 .part-card-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
 .part-card ol { margin: 4px 0 6px 18px; padding: 0; }
 .part-card li { margin: 2px 0; }
 .part-card .warn-note, .part-card .check-note { margin: 4px 0; font-size: 11.5px; }
+.part-card .warn-note { padding: 4px 8px; background: #fdecea; border-left: 3px solid #d9362b; color: #5c1a14; }
+.part-card .check-note { padding: 4px 8px; background: #e8f5ea; border-left: 3px solid #2e9e4f; color: #17462a; }
 .part-drawing { width: 100%; max-height: 120px; background: #fff; border-radius: 4px; }
 .order-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #ff8a1f; color: #1f2733; font-weight: 700; font-size: 11px; }
 .board-map { width: 100%; max-width: 760px; display: block; margin: 6px auto 10px; }
