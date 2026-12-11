@@ -45,7 +45,7 @@ export const DICT: [string, string, string][] = [
   ["Pregoscópio — suporte com luz", "显微镜支架（带灯）", "Pregoscope: support with light"],
   ["Cotas em mm. Tolerância geral ±0,2 mm (ISO 2768-m). Folgas de encaixe conforme os gabaritos G1 a G3.", "尺寸单位 mm。未注公差 ±0.2 mm（ISO 2768-m）。配合间隙以校准件 G1~G3 为准。", "Dimensions in mm. General tolerance ±0.2 mm (ISO 2768-m). Fit clearances follow jigs G1 to G3."],
   ["PLA, camada 0,2 mm, 3 perímetros, enchimento 20 a 30 %. Orientação de impressão: ver capa.", "PLA，层高 0.2 mm，3 层外壁，填充 20~30%。打印方向见封面。", "PLA, 0.2 mm layer, 3 perimeters, 20 to 30 % infill. Print orientation: see the cover."],
-  ["Cotas com (*) dependem da calibração física e podem mudar na revisão B.", "带 (*) 的尺寸取决于实物校准，B 版可能调整。", "Dimensions marked (*) depend on the physical calibration and may change in revision B."],
+  ["Cotas com (*) dependem da calibração física e podem mudar na próxima revisão.", "带 (*) 的尺寸取决于实物校准，下一版可能调整。", "Dimensions marked (*) depend on the physical calibration and may change in the next revision."],
   ["Planta-mãe: interior da caixa (corte horizontal z = 20)", "总装平面图：盒内布置（水平剖切 z = 20）", "Master plan: inside the box (horizontal section z = 20)"],
   ["Planta-mãe: corte longitudinal A–A (x = 0) e pilha óptica", "总装剖视图 A–A（x = 0）与光学叠层", "Master plan: section A–A (x = 0), optical stack"],
   ["M1 Suporte: vistas externas", "M1 支架：外形视图", "M1 Support: external views"],

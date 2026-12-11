@@ -1,7 +1,7 @@
 import { Component, useMemo, useState, type ReactNode } from "react";
 import {
-  HINT_TEXT, manualBom, manualFiles, manualSteps, masterPlan, netList, partName, partsUpToStep, screwPositions, STANDARD_SIZE, TEST_TEXT, testPlan,
-  kindLabel, objectiveReport, opticsAt, PRINT, QA, SAFETY, STATUS, TOOLS, versionName, wireCutList, WIRE_COLOR_NAME, type Bilingual, type ManualStep, type SuporteVersion,
+  HINT_TEXT, manualBom, manualFiles, manualSteps, masterPlan, netList, partName, partsUpToStep, screwPositions, STANDARD_SIZE, storesOf, TEST_TEXT, testPlan,
+  kindLabel, objectiveReport, opticsAt, PRINT, QA, SAFETY, statusFor, TOOLS, versionName, wireCutList, WIRE_COLOR_NAME, type Bilingual, type ManualStep, type SuporteVersion,
 } from "@simiot/adapter-cad";
 import { ASSETS, NOMINAL_RETRACT, SuporteScene, type Fit, type Layer } from "./Scene.tsx";
 import { DOC_DATE, DOC_REV, Desenhos } from "./Desenhos.tsx";
@@ -20,7 +20,7 @@ export const overviewImage = (version: SuporteVersion) => `${ASSETS}manual/${ver
 export const pdfUrl = (version: SuporteVersion, lang: DocLang = "bi") => `${ASSETS}MANUAL-${version}${lang === "bi" ? "" : `-${lang}`}.pdf`;
 const docCode = (v: SuporteVersion, lang: DocLang) => `MAN-PREG-${v.toUpperCase()}${lang === "bi" ? "" : `-${lang.toUpperCase()}`}`;
 
-/** Camera that frames what is on screen at a step, so every picture is as large as it can be. */
+/** Camera that frames what is on screen at a step, so every picture is as large as it can be. A small subject (the board) gets a tighter frame: its bounding sphere is much larger than what is seen. */
 function fitFor(version: SuporteVersion, step: ManualStep, only: Set<string>): Fit {
   const lid = new Set(["M3", "D1", "PCB1", "U1", "R1", "C1", "D2", "H3", "BT1", "W1", "W2", "H1"]);
   const lo = [Infinity, Infinity, Infinity];
@@ -43,7 +43,7 @@ function fitFor(version: SuporteVersion, step: ManualStep, only: Set<string>): F
   if (!isFinite(lo[0]!)) grow(0, 12.5, 40, 90, 115, 80);
   const center: [number, number, number] = [(lo[0]! + hi[0]!) / 2, (lo[1]! + hi[1]!) / 2, (lo[2]! + hi[2]!) / 2];
   const radius = Math.hypot(hi[0]! - lo[0]!, hi[1]! - lo[1]!, hi[2]! - lo[2]!) / 2;
-  return { center, radius: Math.max(radius * (full ? 1.22 : 0.95), 40), dir: step.view === "lid" ? [0.55, -0.7, 0.22] : [0.55, -0.68, 0.45] };
+  return { center, radius: Math.max(radius * (full ? 1.22 : radius < 50 ? 0.78 : 0.95), 18), dir: step.view === "lid" ? [0.55, -0.7, 0.22] : [0.55, -0.68, 0.45] };
 }
 
 /** Arrows that show the movement of the step: the lid going up, the switch pushed in, the diffuser put down. */
@@ -125,14 +125,15 @@ function Doc({ version }: { version: SuporteVersion }) {
         <div className="status-box">
           <h4><Tx pt="Status: pré-calibração" zh="状态：校准前版本" en="Status: pre-calibration" /></h4>
           <p className="small"><Bi t={T("As medidas são as do projeto e ainda não foram conferidas em peças impressas. Marcadas com (*) nos desenhos.", "尺寸为设计值，尚未用打印件核实。图中以 (*) 标注。", "The dimensions are the design values and have not been checked on printed parts yet. Marked (*) in the drawings.")} /></p>
-          <ul>{STATUS.map((s) => <li key={s.pt}><Bi t={s} /></li>)}</ul>
+          <ul>{statusFor(version).map((s) => <li key={s.pt}><Bi t={s} /></li>)}</ul>
         </div>
         <h4><Tx pt="Revisões" zh="版本记录" en="Revisions" /></h4>
         <table className="data mini">
           <thead><tr><th>Rev.</th><th><Tx pt="Data" zh="日期" en="Date" /></th><th><Tx pt="Descrição" zh="说明" en="Description" /></th></tr></thead>
           <tbody>
             <tr><td className="mono">A</td><td className="mono">2026-11-03</td><td><Bi t={T("Primeira emissão, pré-calibração", "首次发布（校准前）", "First issue, pre-calibration")} /></td></tr>
-            <tr><td className="mono">{DOC_REV}</td><td className="mono">{DOC_DATE}</td><td><Bi t={T("Cabeça do suporte 18 mm mais alta (228,2 mm) para o tubo de 152 mm; lista de corte dos fios; seta de orientação e imagens da placa; faixas do teste elétrico corrigidas; tabela de ajustes no DT-06; ficha de calibração; seção de óptica", "支架头部升高 18 mm（228.2 mm），镜筒长度 152 mm；导线下料表；电路板方向箭头和图像；修正电气测试范围；DT-06 配合表；校准记录表；光学章节", "Head of the support 18 mm higher (228.2 mm) for the 152 mm tube; wire cut list; orientation arrow and images of the board; corrected ranges of the electrical test; table of fits in DT-06; calibration record sheet; optics section")} /></td></tr>
+            <tr><td className="mono">B</td><td className="mono">2026-11-08</td><td><Bi t={T("Cabeça do suporte 18 mm mais alta (228,2 mm) para o tubo de 152 mm; lista de corte dos fios; seta de orientação e imagens da placa; faixas do teste elétrico corrigidas; tabela de ajustes no DT-06; ficha de calibração; seção de óptica", "支架头部升高 18 mm（228.2 mm），镜筒长度 152 mm；导线下料表；电路板方向箭头和图像；修正电气测试范围；DT-06 配合表；校准记录表；光学章节", "Head of the support 18 mm higher (228.2 mm) for the 152 mm tube; wire cut list; orientation arrow and images of the board; corrected ranges of the electrical test; table of fits in DT-06; calibration record sheet; optics section")} /></td></tr>
+            <tr><td className="mono">{DOC_REV}</td><td className="mono">{DOC_DATE}</td><td><Bi t={T("Fonte única de 12 V 1 A; montagem na ordem da bancada em 5 fases; reostato 24N1 de 24 mm (furo de 10,2 mm) com botão KN-138B; furo de 12 mm do conector DC-022; parte elétrica peça a peça (cartões E1…, mapa, pontos de teste T1…, como soldar); tabela de corte com nomes claros", "统一使用 12 V 1 A 电源；按工作台顺序分 5 个阶段装配；24 mm 24N1 电位器（开孔 10.2 mm）配 KN-138B 旋钮；DC-022 插座开孔 12 mm；电气部分逐件说明（卡片 E1…、接线图、测试点 T1…、焊接方法）；导线下料表名称更清楚", "Single 12 V 1 A supply; assembly in bench order in 5 phases; 24N1 rheostat of 24 mm (10.2 mm hole) with KN-138B knob; 12 mm hole for the DC-022 jack; electrical part piece by piece (cards E1…, map, test points T1…, how to solder); wire cut table with clear names")} /></td></tr>
           </tbody>
         </table>
       </section>
@@ -193,7 +194,7 @@ function Doc({ version }: { version: SuporteVersion }) {
       <section className="sheet">
         <h3>3. <Tx pt="Lista de materiais" zh="物料清单" en="Bill of materials" /> (BOM)</h3>
         <table className="data">
-          <thead><tr><th>ID</th><th><Tx pt="Nome" zh="名称" en="Name" /></th><th><Tx pt="Qtd" zh="数量" en="Qty" /></th><th><Tx pt="Medida padrão" zh="标准尺寸" en="Standard size" /></th><th><Tx pt="Tipo" zh="类型" en="Type" /></th></tr></thead>
+          <thead><tr><th>ID</th><th><Tx pt="Nome" zh="名称" en="Name" /></th><th><Tx pt="Qtd" zh="数量" en="Qty" /></th><th><Tx pt="Medida padrão" zh="标准尺寸" en="Standard size" /></th><th><Tx pt="Tipo" zh="类型" en="Type" /></th><th><Tx pt="Onde comprar (referência)" zh="购买渠道（参考）" en="Where to buy (reference)" /></th></tr></thead>
           <tbody>
             {lines.map((l) => (
               <tr key={l.id}>
@@ -202,6 +203,7 @@ function Doc({ version }: { version: SuporteVersion }) {
                 <td className="mono">{l.qty}</td>
                 <td>{STANDARD_SIZE[l.id] ? <Bi t={STANDARD_SIZE[l.id]!} /> : <span className="small">{l.spec}</span>}</td>
                 <td><Bi t={kindLabel(l.kind)} /></td>
+                <td className="small">{storesOf(l.id, version).join(" · ") || "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -324,7 +326,7 @@ function Doc({ version }: { version: SuporteVersion }) {
             )))}
           </tbody>
         </table>
-        <p className="small muted"><Bi t={T("Depois de escolher os valores, atualize os parâmetros em holder.ts, gere os arquivos de novo e emita a revisão B.", "选定数值后更新 holder.ts 中的参数，重新生成文件并发布 B 版。", "After choosing the values, update the parameters in holder.ts, regenerate the files and issue revision B.")} /></p>
+        <p className="small muted"><Bi t={T("Depois de escolher os valores, atualize os parâmetros em holder.ts, gere os arquivos de novo e emita a próxima revisão.", "选定数值后更新 holder.ts 中的参数，重新生成文件并发布下一版。", "After choosing the values, update the parameters in holder.ts, regenerate the files and issue the next revision.")} /></p>
       </section>
 
       <section className="sheet">

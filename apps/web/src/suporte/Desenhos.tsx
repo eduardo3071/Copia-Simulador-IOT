@@ -6,13 +6,14 @@ import {
   type Seg, type SheetInfo, type V,
 } from "./dt.tsx";
 
-export const DOC_REV = "B";
-export const DOC_DATE = "2026-11-08";
+/** Current revision of every manual and drawing. The PDF footer repeats it: keep "Rev. X" in the @bottom-center rules of styles.css in step. */
+export const DOC_REV = "C";
+export const DOC_DATE = "2026-12-11";
 
 const NOTES: SheetInfo["notes"] = [
   { pt: "Cotas em mm. Tolerância geral ±0,2 mm (ISO 2768-m). Folgas de encaixe conforme os gabaritos G1 a G3.", zh: "尺寸单位 mm。未注公差 ±0.2 mm（ISO 2768-m）。配合间隙以校准件 G1~G3 为准。" },
   { pt: "PLA, camada 0,2 mm, 3 perímetros, enchimento 20 a 30 %. Orientação de impressão: ver capa.", zh: "PLA，层高 0.2 mm，3 层外壁，填充 20~30%。打印方向见封面。" },
-  { pt: "Cotas com (*) dependem da calibração física e podem mudar na revisão B.", zh: "带 (*) 的尺寸取决于实物校准，B 版可能调整。" },
+  { pt: "Cotas com (*) dependem da calibração física e podem mudar na próxima revisão.", zh: "带 (*) 的尺寸取决于实物校准，下一版可能调整。" },
 ];
 
 function geometry(version: SuporteVersion) {

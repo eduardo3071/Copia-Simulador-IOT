@@ -142,7 +142,10 @@ function Doc() {
         <h4><Tx pt="Revisões" zh="版本记录" en="Revisions" /></h4>
         <table className="data mini">
           <thead><tr><th>Rev.</th><th><Tx pt="Data" zh="日期" en="Date" /></th><th><Tx pt="Descrição" zh="说明" en="Description" /></th></tr></thead>
-          <tbody><tr><td className="mono">{DOC_REV}</td><td className="mono">{DOC_DATE}</td><td><Bi t={T("Primeira emissão da versão 1000x econômica, pré-calibração", "1000x 经济版首次发布（校准前）", "First issue of the economical 1000x version, pre-calibration")} /></td></tr></tbody>
+          <tbody>
+            <tr><td className="mono">B</td><td className="mono">2026-11-08</td><td><Bi t={T("Primeira emissão da versão 1000x econômica, pré-calibração", "1000x 经济版首次发布（校准前）", "First issue of the economical 1000x version, pre-calibration")} /></td></tr>
+            <tr><td className="mono">{DOC_REV}</td><td className="mono">{DOC_DATE}</td><td><Bi t={T("Furo de 12 mm do conector DC-022; parte elétrica peça a peça (cartões E1…, mapa de ligação, pontos de teste T1…); fios do LED soldados na bancada; temperatura medida com a tampa fechada", "DC-022 插座开孔 12 mm；电气部分逐件说明（卡片 E1…、接线图、测试点 T1…）；LED 导线先在工作台上焊好；温度在盖好底盖后测量", "12 mm hole for the DC-022 jack; electrical part piece by piece (cards E1…, wiring map, test points T1…); LED wires soldered on the bench; temperature measured with the lid closed")} /></td></tr>
+          </tbody>
         </table>
       </section>
 
@@ -340,7 +343,7 @@ function Doc() {
           </tbody>
         </table>
         <ol className="wiring-list">{calib.map((c) => <li key={c.pt}><Bi t={c} /></li>)}</ol>
-        <p className="small muted"><Bi t={T("Depois de medir as peças, atualize os parâmetros em holder.ts e suporte-1000x.ts, gere os arquivos de novo e emita a revisão B.", "实测零件后，更新 holder.ts 和 suporte-1000x.ts 中的参数，重新生成文件并发布 B 版。", "After measuring the parts, update the parameters in holder.ts and suporte-1000x.ts, regenerate the files and issue revision B.")} /></p>
+        <p className="small muted"><Bi t={T("Depois de medir as peças, atualize os parâmetros em holder.ts e suporte-1000x.ts, gere os arquivos de novo e emita a próxima revisão.", "实测零件后，更新 holder.ts 和 suporte-1000x.ts 中的参数，重新生成文件并发布下一版。", "After measuring the parts, update the parameters in holder.ts and suporte-1000x.ts, regenerate the files and issue the next revision.")} /></p>
       </section>
 
       <section className="sheet">

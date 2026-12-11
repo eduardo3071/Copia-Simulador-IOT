@@ -40,6 +40,11 @@ export interface CostLine {
 }
 
 const both: SuporteVersion[] = ["v1", "v2"];
+
+/** Stores of a BOM line in one version, its accessories included (BT1-clip, RV1-knob...): the "where to buy" column of the manual. */
+export const storesOf = (id: string, version: SuporteVersion): string[] => [
+  ...new Set(COST_LINES.filter((l) => (l.id === id || l.id.startsWith(`${id}-`)) && l.versions.includes(version) && l.source).map((l) => l.source!.store)),
+];
 const bau = "Baú da Eletrônica";
 const cdr = "Casa da Robótica";
 const usina = "Usinainfo";

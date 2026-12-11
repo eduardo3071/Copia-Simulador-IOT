@@ -101,7 +101,7 @@ export const SUPORTE_PARTS: SuportePart[] = [
   { id: "U1", name: "LM317T regulador ajustável", kind: "comprada", versions: both, qty: 1, evidence: "calculado",
     spec: "TO-220, referência de 1,2 a 1,3 V (típico 1,25 V), carga mínima típica de 3,5 mA e garantida até 5 mA (ST) ou 10 mA (TI)",
     criterion: "Corrente constante (I = 1,25 V / R) em vez de PWM: a câmera não grava faixas e, na v1, o brilho não cai quando a pilha descarrega. Dissipa até 0,1 W, sem dissipador." },
-  { id: "RV1", name: "Reostato linear 220 Ω, 24 mm (24N1 B220R)", kind: "comprada", versions: ["v2"], qty: 1, evidence: "anuncio",
+  { id: "RV1", name: "Reostato linear 220 Ω, 24 mm (24N1 B220R), com botão KN-138B", kind: "comprada", versions: ["v2"], qty: 1, evidence: "anuncio",
     spec: "Corpo de 24 mm, eixo metálico de 6 mm (conferir se é estriado ou liso), rosca da bucha de cerca de 3/8 pol (9,5 mm), com botão",
     criterion: "Em série com R1 varia a corrente de 18 mA a 4,3 mA. O piso de 4,3 mA fica acima da carga mínima típica do LM317 (3,5 mA), mas abaixo da máxima garantida (5 a 10 mA conforme o fabricante): se o brilho mínimo oscilar, troque o reostato por um de 100 a 150 Ω ou ligue uma carga fixa de 5 mA na saída. Não use um reostato maior que 220 Ω. É linear e de 24 mm porque é o que se acha em 220 Ω (o WH148 mini não existe nesse valor); a mudança de brilho fica concentrada no lado claro." },
   { id: "PCB1", name: "Placa do driver (40 × 25 mm na v1, 70 × 25 mm na v2)", kind: "comprada", versions: both, qty: 1, evidence: "calculado",

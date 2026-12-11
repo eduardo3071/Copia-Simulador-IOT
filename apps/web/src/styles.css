@@ -310,6 +310,7 @@ h3 small { color: var(--muted); font-weight: normal; }
 @media print {
   @page { size: A4; margin: 10mm; }
   html, body, #root { height: auto !important; overflow: visible !important; }
+  :root, html { background: #fff !important; color-scheme: light !important; }
   body, .suporte { background: #fff !important; display: block !important; min-height: 0 !important; }
   .suporte-top, .no-print, .suporte-back { display: none !important; }
   .manual-page { padding: 0; overflow: visible; }
@@ -399,7 +400,7 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .solder-steps li { margin: 3px 0; }
 @media print {
   .manual-doc .part-cards { grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0; }
-  .manual-doc .part-card { font-size: 9.5px; padding: 2mm 3mm; }
+  .manual-doc .part-card { font-size: 10.5px; padding: 2mm 3mm; }
   .manual-doc .part-card .warn-note, .manual-doc .part-card .check-note { font-size: 9px; padding: 1mm 2mm; }
   .manual-doc .part-drawing { max-height: 26mm; }
   .manual-doc .board-map { max-width: none; width: 100%; }
@@ -414,13 +415,24 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
   .manual-doc .sheet.step.has-cards > .step-text, .manual-doc .sheet.step.has-cards > .warn-note, .manual-doc .sheet.step.has-cards > .check-note { grid-column: 2; margin: 0; }
   .manual-doc .sheet.step.has-cards .step-fig img { max-height: 54mm; }
   .manual-doc .sheet.step.has-cards .part-cards { grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
-  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(4)) { grid-template-columns: repeat(5, 1fr); }
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
   .manual-doc .test-map { break-inside: avoid; break-before: page; }
-  .manual-doc .sheet.step.has-cards .part-card { font-size: 8.6px; padding: 1.6mm 2.2mm; }
+  .manual-doc .sheet.step.has-cards .part-card { font-size: 10.6px; line-height: 1.32; padding: 1.8mm 2.6mm; }
+  .manual-doc .sheet.step.has-cards .part-card h4 { font-size: 11.5px; }
   .manual-doc .sheet.step.has-cards .part-drawing { max-height: 20mm; }
-  .manual-doc .sheet.step.has-cards .part-card .warn-note, .manual-doc .sheet.step.has-cards .part-card .check-note { font-size: 8.2px; margin: 1mm 0; padding: 0.8mm 1.6mm; }
+  .manual-doc .sheet.step.has-cards .part-card .warn-note, .manual-doc .sheet.step.has-cards .part-card .check-note { font-size: 10.2px; margin: 1mm 0; padding: 0.9mm 1.8mm; }
   .manual-doc .sheet.step.has-cards .mini { display: none; }
-  .manual-doc .sheet.step.has-cards .part-card .cut-rows { font-size: 8.4px; }
+  .manual-doc .sheet.step.has-cards .part-card .cut-rows { font-size: 10.2px; }
+  /* one or two cards: beside the picture, under the step text, so the step keeps to one page */
+  .manual-doc .sheet.step.has-cards .part-cards:not(:has(> .part-card:nth-child(3))) { grid-column: 2; grid-template-columns: 1fr; margin: 0; }
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(2)):not(:has(> .part-card:nth-child(3))) { grid-template-columns: 1fr 1fr; }
+  /* five or more cards: one row of five, a little smaller */
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(5)) { grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(5)) .part-card { font-size: 9.8px; padding: 1.6mm 2mm; }
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(5)) .part-card .warn-note,
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(5)) .part-card .check-note,
+  .manual-doc .sheet.step.has-cards .part-cards:has(> .part-card:nth-child(5)) .part-card .cut-rows { font-size: 9.4px; }
+  .manual-doc .sheet.step.has-cards { padding-bottom: 0; }
   .manual-doc .solder-guide .joint { font-size: 10px; }
 }
 .order-table td { vertical-align: top; }
@@ -434,7 +446,7 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .manual-doc tr { break-inside: avoid; }
 .step-shot.paper-bg { background: #fff; }
 @media print {
-  @page { size: A4; margin: 10mm 10mm 14mm; @bottom-center { content: "Pregoscópio · Manual de construção · Rev. A · " counter(page) " / " counter(pages); font: 8px sans-serif; color: #555; } }
+  @page { size: A4; margin: 10mm 10mm 14mm; @bottom-center { content: "Pregoscópio · Manual de construção · Rev. C · " counter(page) " / " counter(pages); font: 8px sans-serif; color: #555; } }
   .manual-doc .sheet.step { break-after: auto; padding: 0 0 8mm; border-bottom: 1px solid #c4ccd8; margin-bottom: 4mm; }
   .manual-doc .sheet.step .step-fig img { max-height: 105mm; width: auto; margin: 0 auto; }
   .manual-doc .step-fig { text-align: center; }
@@ -444,7 +456,7 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 }
 /* PDF em A4 paisagem: o Chrome calcula a largura do documento pela primeira página, então todas usam a mesma orientação */
 @media print {
-  @page { size: A4 landscape; margin: 5mm 6mm 9mm; @bottom-center { content: "Pregoscópio · Manual de construção · Rev. A · " counter(page) " / " counter(pages); font: 8px sans-serif; color: #555; } }
+  @page { size: A4 landscape; margin: 5mm 6mm 9mm; @bottom-center { content: "Pregoscópio · Manual de construção · Rev. C · " counter(page) " / " counter(pages); font: 8px sans-serif; color: #555; } }
   @page drawing { size: A4 landscape; margin: 5mm 6mm 9mm; }
   .manual-doc .sheet { padding: 3mm 6mm; }
   .manual-doc .sheet.drawing { padding: 0; }
@@ -487,7 +499,7 @@ a.button.primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
 .seg button.active { background: #2b6fe0; color: #fff; }
 .manual-doc .bi .zh1 { display: block; color: inherit; }
 @media print {
-  @page { @bottom-center { content: "PREGOSCÓPIO 显微镜 · Pregoscope · Rev. A · " counter(page) " / " counter(pages); font: 8px sans-serif; color: #555; } }
+  @page { @bottom-center { content: "PREGOSCÓPIO 显微镜 · Pregoscope · Rev. C · " counter(page) " / " counter(pages); font: 8px sans-serif; color: #555; } }
 }
 
 .swatch { display:inline-block; width:10px; height:10px; border:1px solid #555; border-radius:2px; vertical-align:middle; }

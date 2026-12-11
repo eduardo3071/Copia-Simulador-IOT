@@ -9,26 +9,34 @@ const T = (pt: string, zh: string, en: string): Bilingual => ({ pt, zh, en });
 
 export const TOOLS: Bilingual[] = [
   T("Impressora 3D FDM, mesa de pelo menos 300 mm, PLA", "FDM 3D 打印机，打印平台不小于 300 mm，PLA 耗材", "FDM 3D printer, bed of at least 300 mm, PLA filament"),
-  T("Ferro de soldar 30 a 40 W, solda 0,8 mm, alicate descascador", "30~40 W 电烙铁，0.8 mm 焊锡，剥线钳", "30 to 40 W soldering iron, 0.8 mm solder, wire stripper"),
+  T("Ferro de soldar 30 a 60 W, solda 0,8 a 1,0 mm, alicate descascador", "30~60 W 电烙铁，0.8~1.0 mm 焊锡，剥线钳", "30 to 60 W soldering iron, 0.8 to 1.0 mm solder, wire stripper"),
   T("Multímetro (tensão e corrente contínua)", "万用表（直流电压和电流）", "Multimeter (DC voltage and current)"),
   T("Pistola de cola quente, soprador ou isqueiro para o termorretrátil", "热熔胶枪，热风枪或打火机（用于热缩管）", "Hot-glue gun, heat gun or lighter for the heat-shrink"),
   T("Chave Phillips pequena; broca de 3 mm; lixa fina; paquímetro", "小号十字螺丝刀；3 mm 钻头；细砂纸；游标卡尺", "Small Phillips screwdriver; 3 mm drill bit; fine sandpaper; caliper"),
 ];
 
 export const PRINT: { part: string; text: Bilingual }[] = [
-  { part: "M1", text: T("arquivo -impressao, deitado nas costas; suportes só dentro da caixa", "使用 -impressao 文件，背面朝下打印；仅在盒内加支撑", "file -impressao, lying on its back; supports only inside the box") },
-  { part: "M2", text: T("arquivo -impressao, abre para cima; sem suportes", "使用 -impressao 文件，开口朝上；不需要支撑", "file -impressao, opening upward; no supports") },
+  { part: "M1", text: T("arquivo terminado em -impressao.stl, deitado nas costas; suportes só dentro da caixa", "使用以 -impressao.stl 结尾的文件，背面朝下打印；仅在盒内加支撑", "file ending in -impressao.stl, lying on its back; supports only inside the box") },
+  { part: "M2", text: T("arquivo terminado em -impressao.stl, abre para cima; sem suportes", "使用以 -impressao.stl 结尾的文件，开口朝上；不需要支撑", "file ending in -impressao.stl, opening upward; no supports") },
   { part: "M3", text: T("já plana; sem suportes", "已是平板；不需要支撑", "already flat; no supports") },
   { part: "M4", text: T("plano, PLA natural ou branco, 4 camadas de 0,2 mm (0,8 mm); sem suportes", "平放，本色或白色 PLA，4 层 0.2 mm（共 0.8 mm）；不需要支撑", "flat, natural or white PLA, 4 layers of 0.2 mm (0.8 mm); no supports") },
 ];
 
+/** Only in the v1 manual: the v2 has no battery. */
+const STATUS_BATTERY = T("Pilha de 9 V e o seu clipe: confirmar com o gabarito G3.", "9 V 电池及电池扣：用校准件 G3 确认。", "9 V battery and its clip: confirm with jig G3.");
+
+/** Status notes of the cover, all versions together (the translation sheet and the tests read this list). */
 export const STATUS: Bilingual[] = [
   T("Tubo externo: o STEP dizia 30 mm e o paquímetro 33,5 mm. O 3D e o furo da abraçadeira usam 33,5 mm; confirmar com o gabarito G1.", "外镜筒：STEP 为 30 mm，卡尺测量为 33.5 mm。3D 和抱箍孔按 33.5 mm 设计，需用校准件 G1 确认。", "Outer tube: the STEP said 30 mm and the caliper 33.5 mm. The 3D and the clamp bore use 33.5 mm; confirm with jig G1."),
   T("Objetiva: 38 mm de comprimento total (dado do fabricante) e 35 mm abaixo do tubo interno (medido); a distância de trabalho real (0,4 a 0,8 mm) depende do modelo e deve ser conferida no foco.", "物镜：总长 38 mm（厂家数据），内镜筒下方露出 35 mm（实测）；实际工作距离（0.4~0.8 mm）取决于型号，需在对焦时核实。", "Objective: 38 mm total length (manufacturer data) and 35 mm below the inner tube (measured); the real working distance (0.4 to 0.8 mm) depends on the model and must be checked while focusing."),
-  T("Recortes do interruptor, conector e botão, flange do LED, lâmina e parafusos: confirmar com o gabarito G2; pilha de 9 V com o G3.", "开关、插座和旋钮开孔、LED 法兰、载玻片和螺钉：用校准件 G2 确认；9 V 电池用 G3。", "Cut-outs of the switch, jack and knob, LED flange, slide and screws: confirm with jig G2; the 9 V battery with G3."),
+  T("Recortes do interruptor, conector e botão, flange do LED, lâmina e parafusos: confirmar com o gabarito G2.", "开关、插座和旋钮开孔、LED 法兰、载玻片和螺钉：用校准件 G2 确认。", "Cut-outs of the switch, jack and knob, LED flange, slide and screws: confirm with jig G2."),
+  STATUS_BATTERY,
   T("As trilhas e a máscara das placas passaram numa verificação automática, mas não foram vistas num programa de PCB.", "电路板走线和阻焊层已通过自动检查，但尚未在 PCB 软件中人工查看。", "The traces and the solder mask of the boards passed an automatic check but have not been looked at in PCB software."),
   T("O texto em chinês e em inglês foi escrito sem tradutor técnico e precisa de revisão por um falante nativo.", "中文和英文内容未经专业技术翻译，需由母语人员审校。", "The Chinese and English text was written without a technical translator and needs review by a native speaker."),
 ];
+
+/** Status notes of one version's cover. */
+export const statusFor = (v: SuporteVersion): Bilingual[] => STATUS.filter((s) => v === "v1" || s !== STATUS_BATTERY);
 
 export const SAFETY: Bilingual[] = [
   T("Ferro de soldar a cerca de 300 °C: use o suporte, ventile o local, não toque na ponta.", "烙铁温度约 300 °C：使用烙铁架，保持通风，勿触碰烙铁头。", "Soldering iron at about 300 °C: use the stand, ventilate the room, never touch the tip."),
