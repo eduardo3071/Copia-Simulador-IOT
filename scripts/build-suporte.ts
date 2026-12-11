@@ -1,4 +1,6 @@
 // Writes the STLs of the pregoscopio holder (light box + C column + clamp) to pacote-montagem/mecanica/.
+// Each part in assembly position also gets a STEP (solid B-rep) for editing in Fusion 360, Inventor, SolidWorks or FreeCAD;
+// the "-impressao" files are the same parts turned for printing, so they have no STEP.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import opencascade from "replicad-opencascadejs";
@@ -17,6 +19,11 @@ const write = async (name: string, shape: Shape3D) => {
   mkdirSync(new URL("./", file), { recursive: true });
   writeFileSync(file, Buffer.from(withStlHeader(await stlOf(shape), `Suporte pregoscopio ${name}`)));
   console.log(`escrito ${name}`);
+  if (!name.includes("-impressao")) {
+    const step = name.replace(/\.stl$/, ".step");
+    writeFileSync(new URL(step, out), Buffer.from(await shape.blobSTEP().arrayBuffer()));
+    console.log(`escrito ${step}`);
+  }
 };
 
 // Clamp and diffuser are the same in both versions; body and lid change with the variant.

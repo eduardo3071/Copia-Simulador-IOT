@@ -28,6 +28,7 @@ pacote-montagem/
     v2-fonte/     suporte-base-coluna.stl, tampa-fundo.stl (+ -impressao.stl)
     v2-1000x/     suporte-base-coluna.stl, tampa-fundo.stl, tubo-de-luz.stl, roda-de-aberturas.stl, abracadeira-tubo.stl (+ -impressao.stl)
     calibracao/   calibracao-tubo.stl, calibracao-pecas.stl, calibracao-bateria.stl
+    (cada peça em posição de montagem também tem um .step com o mesmo nome, para editar no CAD)
   eletronica/
     v1-pilha/         esquematico.svg, bom.csv, pick-and-place.csv, gerber/  (placa 40 × 25 mm)
     v2-fonte-dimmer/  esquematico.svg, bom.csv, pick-and-place.csv, gerber/  (placa 70 × 25 mm)
@@ -35,6 +36,8 @@ pacote-montagem/
     v2-1000x/         esquematico.svg   (sem placa própria: o driver vai numa placa ilhada de 40 × 25 mm)
 ```
 Os arquivos `*-impressao.stl` já estão deitados sobre a face de trás da coluna (90 × 228,2 mm de mesa, 115 mm de altura; na 1000x, 90 × 237,6 mm). **A mesa precisa ter mais de 230 mm no lado maior (240 mm na 1000x):** uma mesa de 220 × 220 mm não comporta a peça. Os demais ficam na posição de montagem (228,2 mm de altura) e servem para visualizar.
+
+**Arquivos STEP (.step), para editar no CAD.** Cada peça impressa em posição de montagem tem também um arquivo `.step`, com o mesmo nome e na mesma pasta: um sólido de verdade, em milímetros (formato AP242), que abre no Fusion 360, no Inventor, no SolidWorks e no FreeCAD. No Fusion, salve como `.f3d`; no Inventor, como `.ipt`. O sólido vem sem o histórico de criação: faces, furos e arestas podem ser editados (empurrar e puxar face, mover furo), mas não há as cotas originais para alterar. As medidas oficiais continuam no código (`packages/adapter-cad/src/holder.ts`): depois de mudar algo, gere tudo de novo com `npx tsx scripts/build-suporte.ts` (STL e STEP saem juntos) e confira com `npx tsx scripts/verificar-step.ts`, que compara o volume e o tamanho de cada STEP com o STL da mesma peça. A calibração (G1 a G3) não tem STEP: são só gabaritos de teste.
 
 ## 3. Medidas usadas
 | Peça | Valor | Origem |

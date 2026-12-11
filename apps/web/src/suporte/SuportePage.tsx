@@ -139,6 +139,8 @@ function PartRow({ part, version, selected, onSelect }: { part: SuportePart; ver
 
 function PartCard({ part, version }: { part: SuportePart; version: SuporteVersion }) {
   const file = partFile(part, version);
+  // printed parts also come as STEP, in assembly position (see scripts/build-suporte.ts)
+  const step = file?.startsWith("mecanica/") && !file.includes("calibracao") ? file.replace(/(-impressao)?\.stl$/, ".step") : null;
   return (
     <div className="part-card">
       <h4><span className="part-id">{part.id}</span> {part.name}</h4>
@@ -149,6 +151,7 @@ function PartCard({ part, version }: { part: SuportePart; version: SuporteVersio
         <dt>Quantidade</dt><dd>{part.qty}</dd>
       </dl>
       {file && <a className="download" href={ASSETS + file} download>Baixar {file.split("/").pop()}</a>}
+      {step && <a className="download" href={ASSETS + step} download title="Sólido para editar no Fusion 360, Inventor, SolidWorks ou FreeCAD">Baixar STEP (editar no CAD)</a>}
     </div>
   );
 }
